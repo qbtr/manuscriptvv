@@ -1,0 +1,10 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["essence", "purpose", "keyPoints", "qualifications", "doNotLose"],
+  "properties": {
+    "essence": {"type": "string"}, "purpose": {"type": "string"},
+    "keyPoints": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["point", "sourceQuote"], "properties": {"point": {"type": "string"}, "sourceQuote": {"type": "string"}}}},
+    "qualifications": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["point", "sourceQuote"], "properties": {"point": {"type": "string"}, "sourceQuote": {"type": "string"}}}},
+    "doNotLose": {"type": "array", "items": {"type": "string"}}
+  }
+}

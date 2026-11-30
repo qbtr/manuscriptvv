@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A dark scientific manuscript workspace with a continuous editor, meaning briefs, and exact protected PMID citations.">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Manuscript TXT Studio</title>
+  <style>:root{color-scheme:dark;--canvas:#090b0e;--panel:#101318;--surface:#15191f;--raised:#1c2229;--ink:#e6e9ee;--muted:#a1a9b5;--dim:#747f8e;--line:#292f38;--accent:#9bd4b7;--accent-ink:#0a2117;--amber:#e2b975;--reading-size:21px;--sans:'Segoe UI',system-ui,-apple-system,sans-serif;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px var(--sans)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button,a,input,textarea,select,summary{outline-offset:3px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}input:focus,textarea:focus,select:focus{outline:1px solid #668977}a{color:var(--accent)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.svg-library{position:absolute;width:0;height:0;overflow:hidden}button{transition:background .12s,border-color .12s}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:47px;padding:11px 16px;border:1px solid #343c47;background:#1b222b;color:#e8ebef;border-radius:8px;font-weight:600;font-size:14px;white-space:nowrap}.button:hover:not(:disabled){background:#27313b;border-color:#4c5b66}.button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.button.primary:hover:not(:disabled){background:#b1e5cb}.button.small-button{min-height:44px;padding:9px 12px;font-size:13px}.button.icon-only{min-width:44px;padding:10px}.text-button{border:0;background:none;color:var(--accent);font-weight:600;padding:8px 5px;min-height:36px}.text-button:hover{color:#c7f0dc}.row{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:700;color:#96a59f}.pill{display:inline-flex;align-items:center;gap:6px;background:#14251d;color:#afd9bd;border:1px solid #294634;padding:6px 9px;border-radius:20px;font-size:11px;white-space:nowrap}.pill svg{width:13px;height:13px}.count-badge{font-size:11px;padding:3px 7px;border-radius:5px;background:#222a31;color:var(--muted)}.app-header{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 24px;background:#0c0f13;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:23px/1.1 var(--serif);min-width:200px}.brand-mark{display:grid;place-items:center;width:40px;height:46px;background:#1a3025;border:1px solid #355242;color:var(--accent);border-radius:8px}.brand-mark svg{width:25px;height:29px}.brand-sub{display:block;font:600 9px var(--sans);letter-spacing:3.5px;color:#8ea79a;margin-top:7px}.header-tools{display:flex;align-items:center;gap:9px}.toolbar-divider{height:25px;width:1px;background:var(--line);margin:0 4px}.app-layout{display:grid;grid-template-columns:205px minmax(360px,1fr) 350px;min-height:calc(100vh - 82px)}.sidebar{height:calc(100vh - 82px);position:sticky;top:0;background:#0d1014;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:24px 12px 0;min-height:400px}.sidebar-heading{display:flex;justify-content:space-between;align-items:center;padding:0 7px 14px}.file-list{max-height:240px;overflow:auto;flex-shrink:0;padding-bottom:10px}.file-row{display:flex;align-items:center;border:1px solid transparent;border-radius:8px;margin:3px 0}.file-row.active{background:#1a2422;border-color:#344b40}.file-select{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;border:0;background:none;padding:12px 8px;min-height:56px}.file-select svg{color:#8ca699;width:17px}.file-text{min-width:0}.file-name{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-meta{display:block;font-size:10px;color:#9ca99e;margin-top:5px}.file-close{border:0;background:none;color:#a1aab1;padding:6px;margin-right:2px}.file-close svg{width:13px;height:13px}.sidebar-reference{margin:6px 4px 23px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.reference-button{display:flex;align-items:center;gap:9px;min-height:55px;background:none;border:0;text-align:left;width:100%;padding:3px;color:#d7e4da}.reference-button>span{flex:1;font-size:12px;font-weight:600}.reference-button small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:5px}.reference-button svg{width:19px;color:#91baa4}.reference-button .small-icon{width:12px}.outline-header{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:0 6px 12px}.outline-header .eyebrow{font-size:9px;letter-spacing:1px}.search-field{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid #303741;border-radius:7px;background:#151a20;padding:9px 10px}.search-field svg{width:16px;color:#899a93}.search-field input{min-width:0;width:100%;border:0;background:transparent;outline:none;font-size:12px;padding:2px}.sentence-list{flex:1;min-height:80px;overflow:auto;margin-top:12px;padding-bottom:15px}.sentence-item{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;margin:3px 0;width:100%;border:1px solid transparent;background:none;color:#afb8c1;text-align:left;border-radius:6px;font-size:11px;line-height:1.7}.sentence-item:hover{background:#1a2027;border-color:#2c373b}.sentence-item .number{font-size:10px;color:#799e8b;min-width:16px}.snippet{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.empty-small{font-size:12px;line-height:1.8;color:var(--muted);padding:7px}.sidebar-footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);font-size:10px;color:#98ae9e}.sidebar-footer .text-button{margin-left:auto;font-size:11px}.local-dot{width:6px;height:6px;background:#8bbfa0;border-radius:50%}
+main{padding:25px 25px 16px;min-width:0;overflow:hidden}.document-header h1{font:400 29px var(--serif);margin:13px 0 17px;overflow-wrap:anywhere}.document-header .eyebrow{color:#8b9a98}.document-statline{display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:11px;color:#9eaab2;margin-bottom:22px}.document-statline strong{color:#e2e8e7;font-size:13px}.target-input{width:57px;background:none;border:0;border-bottom:1px dotted #566760;padding:3px 5px;color:#dbe6df;font-size:11px;text-align:center}.editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}.editor-toolbar .button{background:#141b21}.editor-toolbar .button:hover{background:#26312e}.continuous-card{border:1px solid #323c42;border-radius:10px;background:#0d1116;overflow:hidden;box-shadow:0 10px 30px #0002}.continuous-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 22px;border-bottom:1px solid #242d34;font-size:10px;font-weight:650;letter-spacing:1.1px;color:#9daeb1}.continuous-heading>span:last-child{font-size:10px;font-weight:400;letter-spacing:0;color:#84948d}#document-editor{display:block;width:100%;height:calc(100vh - 352px);min-height:450px;max-height:none;resize:vertical;padding:27px 27px 45px;background:#0d1116;color:#e4e9ef;border:0;border-radius:0;outline:none;box-shadow:none;font:var(--reading-size)/1.95 var(--serif);caret-color:#a4e3b9;tab-size:4}#document-editor:focus{background:#0f141b;box-shadow:inset 0 0 0 1px #364b45}#document-editor::selection{background:#335b50;color:#fff}.continuous-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:10px 17px;border-top:1px solid #252d34;color:#97a59f;font-size:10px;line-height:1.7}.continuous-footer .text-button{font-size:11px;white-space:nowrap}.editor-alert{display:none;background:#382019;color:#f5bfaa;padding:12px 17px;font-size:12px;line-height:1.7;border-top:1px solid #6b3e2b}.editor-alert.visible{display:block}.editor-footnote{font-size:10px;line-height:1.8;color:#89988f;margin:12px 2px}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.diff-content{white-space:pre-wrap;font:17px/1.9 var(--serif);overflow-wrap:anywhere;padding:14px 0}.diff-added{background:#203d2d;color:#c3e4c7}.diff-removed{background:#3d2828;color:#dab0a1;text-decoration:line-through}#diff-panel{padding:20px 5px}#diff-panel h3{font-size:13px;color:#a4b1aa}
+.review-panel{height:calc(100vh - 82px);position:sticky;top:0;overflow:auto;background:#101419;border-left:1px solid var(--line);padding:20px 20px 35px;font-size:13px}.original-panel{border:1px solid #303a40;background:#131a20;border-radius:8px;margin-bottom:23px;overflow:hidden}.original-panel>summary{padding:13px 14px;font-weight:600;font-size:12px;cursor:pointer;color:#c1cfc9}.original-panel>summary span{float:right;font-weight:400;color:#85998d;font-size:10px}.original-text{width:100%;height:190px;resize:vertical;border:0;border-top:1px solid #28343a;background:#10171c;padding:15px;color:#aebcb6;line-height:1.85;font:15px/1.85 var(--serif)}.inspector-heading{margin-bottom:16px}.inspector-heading .eyebrow{color:#8eb49f}.inspector-heading h2{font:400 23px/1.45 var(--serif);letter-spacing:-.3px;margin:8px 0 0;color:#e0e9e2}.analysis-control{padding:0 0 19px;border-bottom:1px solid var(--line)}#scope-label{display:block;color:#9cb5a6;font-size:11px;margin-bottom:12px}.analyze-button{width:100%;min-height:48px;font-size:14px}.microcopy{font-size:10px;line-height:1.8;color:#99a8a4;margin:11px 0}.analysis-error{padding:11px;border:1px solid #684738;border-radius:6px;background:#2b211b;font-size:12px;line-height:1.7;color:#e2bb9e}.meaning-empty{padding:24px 0 8px}.meaning-empty h3{font-size:14px;font-weight:500;margin:0 0 12px;color:#c9d7ce}.meaning-empty>p{font-size:12px;color:#9dadab;line-height:1.9}.meaning-placeholders{display:flex;gap:6px;flex-wrap:wrap;margin:19px 0 10px}.meaning-placeholders span{border:1px solid #34443b;padding:6px 9px;border-radius:20px;font-size:10px;color:#a1b6a6}.meaning-result{padding-top:23px}.essence{font:21px/1.65 var(--serif);margin:12px 0 15px;color:#dbebdd}.passage-purpose{font-size:11px;line-height:1.9;color:#a5b7b0}.meaning-result h4{font-size:11px;font-weight:650;margin:24px 0 13px;color:#b9c9be;letter-spacing:.3px}.meaning-point{display:flex;align-items:flex-start;gap:11px;padding:14px 0;border-top:1px solid #29332f}.point-number{font:12px var(--serif);color:#7caa8e;min-width:15px;padding-top:4px}.meaning-point p{font-size:13px;line-height:1.9;margin:0;color:#d2dfd6}.meaning-point details{margin-top:10px}.meaning-point summary{font-size:10px;color:#90af9b;cursor:pointer}.meaning-point blockquote{margin:11px 0 2px;border-left:2px solid #5a7f67;padding:3px 0 3px 11px;font:14px/1.8 var(--serif);color:#a8bdb0}.meaning-constraints{padding-left:20px;margin:0;font-size:12px;line-height:1.9;color:#c3d5c5}.meaning-constraints li{padding:4px 0}.pinned-source{font-size:11px;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}.pinned-source summary{cursor:pointer;color:#9bafa2}.pinned-source>div{font:14px/1.85 var(--serif);padding-top:13px;white-space:pre-wrap;color:#b3c7b9}.citation-chip{font-family:var(--sans);font-size:.77em;background:#243d2c;color:#a9d3ab;border-radius:4px;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;overflow-wrap:anywhere}.intent-notes{padding:20px 0 22px;border-top:1px solid var(--line);margin-top:20px}.intent-notes summary{font-size:12px;color:#bacdc0;cursor:pointer}.note-area{display:block;width:100%;background:#0c1318;border:1px solid #34443d;border-radius:7px;padding:12px;min-height:155px;resize:vertical;line-height:1.8;font-size:13px;margin-top:15px}.review-details{border-top:1px solid var(--line);padding:19px 0}.review-details>summary{cursor:pointer;font-size:12px;line-height:1.8;color:#b1c4b7}.review-details>summary>span{float:right;font-size:11px;color:#96b29c}.review-card{border:1px solid #33413a;border-radius:7px;padding:14px;margin-top:13px;background:#131d1b}.review-card h3{font-size:12px;line-height:1.6;margin:0 0 9px}.review-card p{font-size:11px;line-height:1.8;color:#a3b7aa;margin:7px 0}.review-card .row{margin-top:13px}.suggestion-before{font:15px/1.8 var(--serif);color:#d1a793;text-decoration:line-through;white-space:pre-wrap}.suggestion-after{font:15px/1.8 var(--serif);color:#b4dcb7;white-space:pre-wrap}.facts-token{display:inline-block;font-size:11px;max-width:100%;overflow-wrap:anywhere;margin:3px;padding:4px 6px;border-radius:4px}.facts-token.added{background:#264231;color:#c0e5c2}.facts-token.removed{background:#412c25;color:#e3b69e}
+.welcome{max-width:760px;padding:65px 12px 30px;margin:auto}.welcome h1{font:400 48px/1.2 var(--serif);letter-spacing:-1px;color:#e2eee5;margin:22px 0}.welcome>p{font-size:16px;line-height:1.9;max-width:540px;color:#a8b6b1;margin:0 0 28px}.welcome-actions{display:flex;gap:12px;flex-wrap:wrap}.welcome-features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:32px;margin-top:45px}.welcome-features svg{color:#8cbf9b}.welcome-features h3{font-size:13px;margin:15px 0 10px;color:#cbdccd}.welcome-features p{font-size:12px;line-height:1.9;color:#9aad9f;margin:0}.review-panel>.muted{font-size:13px;line-height:1.9}
+dialog{color:var(--ink);background:#11171e;border:1px solid #3a4947;border-radius:12px;padding:0;width:calc(100vw - 30px);max-width:660px;max-height:90vh;box-shadow:0 30px 100px #0009}dialog.wide{max-width:840px}dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}.modal-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:21px 24px;border-bottom:1px solid var(--line)}.modal-header h2{font:25px/1.4 var(--serif);margin:0;color:#dfebe2}.modal-body{padding:23px 25px;max-height:65vh;overflow:auto}.modal-body p{line-height:1.85;font-size:13px;color:#aebfb4}.modal-footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:17px 25px;border-top:1px solid var(--line);background:#101a1b}.form-field{display:block;font-size:13px;font-weight:600;margin-bottom:19px}.form-field input,.form-field textarea,.form-field select{display:block;width:100%;background:#0b1117;border:1px solid #3b4849;border-radius:6px;padding:12px;min-height:47px;font-weight:400;margin-top:9px}.form-field textarea{min-height:200px;resize:vertical;font:17px/1.8 var(--serif)}.form-field select{color-scheme:dark}.form-field small{display:block;line-height:1.8;font-size:11px;color:#9eb1a4;margin-top:8px}.modal-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}.menu-tile{background:#172229;border:1px solid #344640;border-radius:8px;padding:17px;min-height:110px;text-align:left}.menu-tile:hover{background:#23302d}.menu-tile strong{display:block;font-size:14px;margin-bottom:10px}.menu-tile span{display:block;font-size:12px;line-height:1.8;color:#a5baab}.library-search{margin-top:20px;margin-bottom:17px}.library-search input{font-size:14px}.reference-record{border:1px solid #34443f;border-radius:8px;padding:18px;margin:13px 0;background:#141e21}.reference-record h3{font:20px/1.6 var(--serif);margin:14px 0;color:#dbe9dd}.reference-record .reference-meta{font-size:12px}.reference-record details{font-size:12px;margin-top:15px}.reference-record summary{cursor:pointer;color:#9cbea5}.manual-reference{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font-size:12px}.manual-reference summary{cursor:pointer;margin-bottom:20px;color:#b1ceba}.audit-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:23px}.audit-stat{border:1px solid #34433d;border-radius:8px;padding:17px;background:#172120}.audit-stat strong{display:block;font:29px var(--serif);margin-bottom:9px;color:#d0e5d2}.audit-stat span{font-size:11px;color:#9eb4a5}.audit-reference{padding:19px 0;border-top:1px solid #303f38;overflow-wrap:anywhere}.audit-reference strong{font-size:13px;color:#b6d6bb}.audit-reference p{font:16px/1.8 var(--serif);margin-bottom:9px}.audit-reference small{color:#a6baa9;font-size:11px}.checkpoint-row{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #34443b;padding:17px 0}.checkpoint-row strong{font-size:13px}.checkpoint-row small{display:block;font-size:11px;color:#98b19f;margin-top:7px}#modal-error{font-size:13px;line-height:1.8;color:#edbea2;margin-top:12px}.help-section{margin-bottom:24px}.help-section h3{font-size:15px;color:#c5ddca;margin:0 0 10px}.help-section p{margin:0}kbd{font-size:11px;border:1px solid #415646;border-radius:4px;padding:3px 5px;background:#1b2b21}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:15px 22px;border:1px solid #4c7658;background:#203e2b;color:#d8eedc;border-radius:9px;font-size:13px;line-height:1.7;box-shadow:0 15px 40px #0006;max-width:calc(100vw - 35px);z-index:20}.toast.error{background:#442b20;border-color:#986849;color:#f2d6c0}.drop-overlay{position:fixed;inset:10px;z-index:30;background:#101f19f5;border:2px dashed #7eab8a;border-radius:12px;display:grid;place-items:center;text-align:center}.drop-overlay[hidden]{display:none}.drop-overlay svg{width:45px;height:45px;color:#abd5b3}.drop-overlay h2{font:35px var(--serif)}.drop-overlay p{color:#a5beab}.focus-mode .sidebar,.focus-mode .review-panel{display:none}.focus-mode .app-layout{display:block;max-width:1250px;margin:auto}.focus-mode #document-editor{min-height:600px}
+@media(min-width:1650px){.app-layout{grid-template-columns:220px minmax(450px,1fr) 390px}main{padding:30px 40px}.review-panel{padding:25px}#document-editor{padding:35px 45px}}
+@media(max-width:1180px){.app-layout{grid-template-columns:minmax(350px,1fr) 320px}.sidebar{grid-column:1/-1;position:static;height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 210px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line)}.sidebar-heading,.outline-header,.sidebar>.search-field,.sentence-list{display:none}.file-list{display:flex;gap:7px;overflow:auto;max-height:82px;padding:0}.file-row{flex-shrink:0;min-width:160px;max-width:210px;margin:0}.sidebar-reference{grid-column:2;grid-row:1;margin:0 0 0 18px;border:0;padding:0}.reference-button{min-height:56px}.sidebar-footer{grid-column:1/-1;justify-content:flex-end;padding:2px 0 0;border:0}.sidebar-footer .text-button{margin-left:8px}.review-panel{height:calc(100vh - 180px);padding:20px 16px;min-height:500px}main{padding:22px 20px 16px}#document-editor{min-height:500px;height:calc(100vh - 450px);padding:23px}.editor-toolbar .button{font-size:12px;padding:8px 10px}.editor-toolbar{gap:8px}.document-header h1{font-size:26px}.welcome h1{font-size:39px}.welcome-features{grid-template-columns:1fr}.welcome{padding-top:35px}.welcome-features>div{display:grid;grid-template-columns:25px 1fr;column-gap:10px}.welcome-features h3{margin:0 0 8px}.welcome-features p{grid-column:2}.desktop-only{display:none}.brand{min-width:175px;font-size:20px}.app-header{padding:16px;gap:12px}.header-tools .button{padding:10px 12px;font-size:13px}.continuous-heading{padding:15px 17px}.continuous-heading>span:last-child{display:none}}
+@media(max-width:700px){.app-layout{display:flex;flex-direction:column}.sidebar{display:block;padding:10px 12px 4px}.sidebar-reference{display:none}.sidebar-footer{padding-top:4px;font-size:10px}.file-list{max-height:72px}.file-select{min-height:50px}.app-header{flex-wrap:wrap;gap:16px}.header-tools{flex:1;justify-content:flex-end;gap:6px}.brand{min-width:160px}.brand-mark{width:32px;height:38px}.brand-sub{font-size:8px;letter-spacing:3px}.header-tools .button{font-size:12px;padding:9px;min-height:44px}.header-tools .button svg{width:17px}.toolbar-divider{display:none}.header-tools .icon-only{display:none}.review-panel{position:static;height:auto;min-height:0;border-left:0;border-top:1px solid var(--line);padding:25px 20px}.original-panel{margin-bottom:24px}.original-text{height:180px}.meaning-panel{max-width:650px;margin:auto}.inspector-heading h2{font-size:25px}.analyze-button{max-width:350px}.meaning-point p{font-size:14px}.microcopy{font-size:11px}main{padding:22px 16px 16px}.document-statline{gap:12px;font-size:11px}.editor-toolbar{margin-top:17px;gap:9px}.editor-toolbar .row{gap:6px}.editor-toolbar .button{font-size:12px;padding:9px;min-height:44px}#document-editor{min-height:530px;height:65vh;padding:23px 20px;font-size:var(--reading-size)}.continuous-footer{padding:11px 14px}.continuous-footer>span{max-width:230px}.welcome{padding:25px 5px}.welcome h1{font-size:43px}.welcome-features{margin-top:35px;gap:24px}.modal-body{padding:21px}.modal-header{padding:19px 21px}.modal-header h2{font-size:23px}.modal-footer{padding:16px 21px}.modal-menu{grid-template-columns:1fr}.audit-summary{gap:8px}.audit-stat{padding:13px}.audit-stat strong{font-size:24px}.audit-stat span{font-size:10px}}
+@media print{body{background:#fff;color:#000}.app-header,.sidebar,.review-panel,.document-header,.editor-toolbar,.continuous-heading,.continuous-footer,.editor-footnote,.toast{display:none!important}.app-layout{display:block}main{padding:0}.continuous-card{border:0;background:#fff}#document-editor{height:auto;min-height:0;color:#000;background:#fff;font:12pt/1.8 Georgia}}
+
+@media(max-width:1180px){
+ .app-header{min-height:70px;padding-top:11px;padding-bottom:11px}
+ .sidebar{padding-top:7px;padding-bottom:7px}.sidebar-footer{display:none}
+ .file-list{max-height:64px}.file-select{min-height:48px;padding-top:9px;padding-bottom:9px}
+ main{padding-top:16px}.document-header>.row:first-child{display:none}
+ .document-header h1{margin:5px 0 13px}.document-statline{margin-bottom:16px}
+ .document-statline>span:last-child{display:none}
+ .editor-toolbar{flex-wrap:nowrap}.editor-toolbar .row{gap:6px}
+ .editor-toolbar [data-action="audit"],.editor-toolbar [data-action="focus"]{display:none}
+ .editor-toolbar .button{padding:8px 11px;min-height:44px}
+ .continuous-heading{padding-top:13px;padding-bottom:13px}
+ .review-panel{height:calc(100vh - 140px)}
+}
+</style>
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 9h18l-3 11H3z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 4v3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1zm0 0v15"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a7 7 0 0 1 0 14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></symbol>
+  </defs></svg>
+  <header class="app-header">
+    <a class="brand" href="#" data-action="home" aria-label="Manuscript TXT Studio home"><span class="brand-mark"><svg><use href="#i-file"/></svg></span><span>Manuscript<span class="brand-sub">TXT STUDIO</span></span></a>
+    <div class="header-tools">
+      <button class="button primary" data-action="open"><svg><use href="#i-open"/></svg>Open TXT<span class="desktop-only"> files</span></button>
+      <button class="button" data-action="new"><svg><use href="#i-plus"/></svg>New file</button>
+      <span class="toolbar-divider"></span>
+      <button class="button" data-action="save" id="save-button" disabled><svg><use href="#i-save"/></svg>Save TXT</button>
+      <button class="button workspace-button" data-action="workspace" aria-label="Workspace menu"><svg><use href="#i-grid"/></svg><span class="desktop-only">Workspace</span></button>
+      <button class="button icon-only" data-action="help" aria-label="How to use the editor"><svg><use href="#i-help"/></svg></button>
+    </div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Files and paragraph navigation">
+      <div class="sidebar-heading"><span class="eyebrow">YOUR MANUSCRIPT</span><span class="count-badge" id="file-count">0</span></div>
+      <div id="file-list" class="file-list"></div>
+      <div class="sidebar-reference"><button class="reference-button" data-action="library"><svg><use href="#i-book"/></svg><span>Reference library<small id="library-count">Import your NBIB files</small></span><svg class="small-icon"><use href="#i-right"/></svg></button></div>
+      <div class="outline-header"><span class="eyebrow">PARAGRAPH NAVIGATION</span><span id="outline-count" class="muted small"></span></div>
+      <label class="search-field"><svg><use href="#i-search"/></svg><input type="search" id="outline-search" placeholder="Find in this file…" aria-label="Find paragraphs in this file"></label>
+      <div id="sentence-list" class="sentence-list"></div>
+      <div class="sidebar-footer"><span class="local-dot"></span><span id="save-status">Drafts are saved locally</span><button data-action="settings" class="text-button small">Settings</button></div>
+    </aside>
+    <main id="workspace-main" tabindex="-1"></main>
+    <aside id="review-panel" class="review-panel" aria-label="Meaning and source panel"></aside>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="drop-overlay" class="drop-overlay" hidden><div><svg><use href="#i-open"/></svg><h2>Drop your manuscript here</h2><p>TXT files, NBIB references, or a workspace backup</p></div></div>
+  <input id="txt-input" type="file" accept=".txt,text/plain" multiple hidden>
+  <input id="nbib-input" type="file" accept=".nbib" multiple hidden>
+  <input id="nbib-folder" type="file" webkitdirectory multiple hidden>
+  <input id="backup-input" type="file" accept=".json,application/json" hidden>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+  <script>/* Citation-safe text operations. No network, generated prose, or reference lookup. */
+(function (root) {
+  'use strict';
+  const uid = () => globalThis.crypto?.randomUUID?.() || 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const equal = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+  function citationSpans(text) {
+    const spans = [];
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === ']') { spans.push({start: i, end: i + 1, text: ']', closed: false}); continue; }
+      if (text[i] !== '[') continue;
+      const start = i;
+      let depth = 1;
+      for (i++; i < text.length && text[i] !== '\r' && text[i] !== '\n'; i++) {
+        if (text[i] === '[') depth++;
+        if (text[i] === ']') {
+          depth--;
+          if (!depth) { i++; break; }
+        }
+      }
+      spans.push({start, end: i, text: text.slice(start, i), closed: depth === 0});
+      i--;
+    }
+    return spans;
+  }
+
+  function citations(text) { return citationSpans(text).map(s => s.text); }
+  function proseOnly(text) {
+    let result = '', end = 0;
+    for (const span of citationSpans(text)) { result += text.slice(end, span.start) + ' '; end = span.end; }
+    return result + text.slice(end);
+  }
+  function masked(text) {
+    let result = '', end = 0;
+    for (const span of citationSpans(text)) { result += text.slice(end, span.start) + ' '.repeat(span.end - span.start); end = span.end; }
+    return result + text.slice(end);
+  }
+  function wordCount(text) { return (proseOnly(text).match(/[\p{L}\p{N}]+(?:[’'._-][\p{L}\p{N}]+)*/gu) || []).length; }
+
+  function lineRanges(line, structured = false) {
+    if (structured) return [{start: line.search(/\S/), end: line.trimEnd().length}];
+    const protectedSpans = citationSpans(line);
+    const at = new Map(protectedSpans.map(s => [s.start, s]));
+    const ranges = [];
+    let start = line.search(/\S/);
+    if (start < 0) return ranges;
+    const abbreviation = /\b(?:Dr|Mr|Mrs|Ms|Prof|vs|Fig|Figs|Eq|Eqs|Ref|Refs|No|Nos|St|Inc|approx|cf|al|vol|pp|e\.g|i\.e)\.$/i;
+    for (let i = start; i < line.length; i++) {
+      if (at.has(i)) { i = at.get(i).end - 1; continue; }
+      if (!'.!?'.includes(line[i])) continue;
+      if (line[i] === '.') {
+        if (/\d/.test(line[i - 1] || '') && /\d/.test(line[i + 1] || '')) continue;
+        if (abbreviation.test(line.slice(0, i + 1))) continue;
+        if (/\b[A-Z]\.$/.test(line.slice(0, i + 1)) && /\s+[A-Z]/.test(line.slice(i + 1, i + 8))) continue;
+        if (line[i + 1] === '.') continue;
+      }
+      let end = i + 1;
+      while (/["'’”)]/.test(line[end] || '') && end < line.length) end++;
+      // References immediately following a full stop belong to that sentence.
+      while (true) {
+        let cursor = end;
+        while (line[cursor] === ' ' || line[cursor] === '\t') cursor++;
+        const span = at.get(cursor);
+        if (!span) break;
+        end = span.end;
+        if (line[end] === '.') end++;
+      }
+      if (end < line.length && !/\s/.test(line[end])) continue;
+      ranges.push({start, end});
+      start = end;
+      while (/\s/.test(line[start] || '') && start < line.length) start++;
+      i = start - 1;
+    }
+    if (start < line.trimEnd().length) ranges.push({start, end: line.trimEnd().length});
+    return ranges;
+  }
+
+  function parseDocument(text, name = 'Untitled.txt') {
+    const newline = text.match(/\r\n|\n|\r/)?.[0] || '\n';
+    const doc = {id: uid(), name: safeName(name), originalText: text, prefix: '', segments: [], newline, target: /abstract/i.test(name) ? 250 : 0, notes: '', checkpoints: [], lastExportText: text, created: Date.now()};
+    const lines = text.match(/[^\r\n]*(?:\r\n|\n|\r|$)/g) || [];
+    for (const whole of lines) {
+      if (!whole) continue;
+      const line = whole.replace(/(?:\r\n|\n|\r)$/, '');
+      const ending = whole.slice(line.length);
+      // A reference-only line belongs to the preceding source sentence.
+      if (doc.segments.length && citations(line).length && !proseOnly(line).replace(/[\s.,;]/g, '')) {
+        const previous = doc.segments.at(-1), trimmed = line.trimEnd();
+        previous.original += previous.after + trimmed;
+        previous.draft = previous.original;
+        previous.locked = citations(previous.original);
+        previous.after = line.slice(trimmed.length) + ending;
+        previous.originalAfter = previous.after;
+        continue;
+      }
+      const structured = /\t| {3,}/.test(line.trim()) || /^\s*\d+[.)]\s+\S/.test(line);
+      const ranges = line.trim() ? lineRanges(line, structured) : [];
+      if (!ranges.length) {
+        if (doc.segments.length) doc.segments.at(-1).after += whole;
+        else doc.prefix += whole;
+        continue;
+      }
+      const leading = line.slice(0, ranges[0].start);
+      if (doc.segments.length) doc.segments.at(-1).after += leading;
+      else doc.prefix += leading;
+      ranges.forEach((range, index) => {
+        const original = line.slice(range.start, range.end);
+        const after = line.slice(range.end, ranges[index + 1]?.start ?? line.length) + (index === ranges.length - 1 ? ending : '');
+        const heading = !structured && original.length < 95 && !/[.!?;]$/.test(original) && !citations(original).length && (original.split(/\s+/).length < 13);
+        doc.segments.push({id: uid(), original, draft: original, after, originalAfter: after, locked: citations(original), added: [], note: '', kind: structured ? 'structured' : heading ? 'heading' : 'sentence'});
+      });
+    }
+    if (!doc.segments.length) doc.segments.push({id: uid(), original: '', draft: '', after: '', originalAfter: '', locked: [], added: [], note: '', kind: 'sentence'});
+    return doc;
+  }
+
+  function exportText(doc) { return doc.continuous ? doc.continuous.draft : doc.prefix + doc.segments.map(s => (s.draft === s.original ? s.draft : s.draft.replace(/\r\n|\n|\r/g, doc.newline)) + s.after).join(''); }
+  function enableContinuous(doc) {
+    if (doc.continuous) return doc.continuous;
+    const audit = auditDocument(doc);
+    if (!audit.ok) throw new Error(audit.errors[0]);
+    const inheritedNotes = [doc.notes || '', ...doc.segments.filter(s => s.note).map(s => s.original.slice(0,120) + '\n' + s.note)].filter(Boolean).join('\n\n');
+    doc.continuous = {draft: exportText(doc), locked: doc.segments.flatMap(s => s.locked), added: doc.segments.flatMap(s => s.added), meanings: [], note: inheritedNotes};
+    return doc.continuous;
+  }
+  function updateContinuous(doc, text) {
+    const current = enableContinuous(doc);
+    if (!equal(citations(text), current.locked)) return false;
+    current.draft = text;
+    return true;
+  }
+  function insertContinuousCitation(doc, token, position) {
+    if (!/^\[[^\[\]\r\n]+\]$/.test(token)) throw new Error('Enter one exact bracketed citation.');
+    const current = enableContinuous(doc);
+    position = Math.max(0, Math.min(current.draft.length, position));
+    const containing = citationSpans(current.draft).find(s => position > s.start && position < s.end);
+    if (containing) position = containing.end;
+    current.draft = current.draft.slice(0, position) + token + current.draft.slice(position);
+    current.locked = citations(current.draft); current.added.push(token);
+    return position + token.length;
+  }
+  function paragraphAt(text, start = 0, end = start) {
+    start = Math.max(0, Math.min(text.length, start)); end = Math.max(start, Math.min(text.length, end));
+    if (end > start && text.slice(start, end).trim()) return {start, end, text: text.slice(start, end), selected: true};
+    const breaks = [...text.matchAll(/(?:\r?\n)[ \t]*(?:\r?\n)/g)];
+    const before = breaks.filter(m => m.index + m[0].length <= start).at(-1);
+    const after = breaks.find(m => m.index >= start);
+    const a = before ? before.index + before[0].length : 0, b = after ? after.index : text.length;
+    return {start: a, end: b, text: text.slice(a, b), selected: false};
+  }
+  function validateEdit(segment, text) { return equal(citations(text), segment.locked); }
+  function auditDocument(doc) {
+    const errors = [];
+    if (doc.continuous) {
+      const current = doc.continuous;
+      if (typeof current.draft !== 'string' || !Array.isArray(current.locked) || !Array.isArray(current.added) || ![...current.locked, ...current.added].every(x => typeof x === 'string')) return {ok: false, errors: ['Continuous draft data is incomplete.'], original: citations(doc.originalText).length, added: 0, current: 0};
+      if (!equal(citations(current.draft), current.locked)) errors.push('A protected citation was changed, removed, or reordered.');
+      const original = citations(doc.originalText); let position = 0;
+      for (const token of current.locked) if (token === original[position]) position++;
+      if (position !== original.length) errors.push('An original citation is missing or reordered.');
+      if (!equal([...original, ...current.added].sort(), [...current.locked].sort())) errors.push('An unapproved citation was introduced.');
+      return {ok: errors.length === 0, errors, original: original.length, added: current.added.length, current: citations(current.draft).length};
+    }
+    for (const [i, s] of doc.segments.entries()) {
+      if (!validateEdit(s, s.draft)) errors.push('Unit ' + (i + 1) + ': a protected citation was changed.');
+      let position = 0;
+      for (const ref of s.locked) if (ref === citations(s.original)[position]) position++;
+      if (position !== citations(s.original).length) errors.push('Unit ' + (i + 1) + ': an original citation is missing or reordered.');
+      const expected = [...citations(s.original), ...(s.added || [])].sort();
+      if (!equal(expected, [...s.locked].sort())) errors.push('Unit ' + (i + 1) + ': an unapproved citation was introduced.');
+    }
+    if (!equal(citations(doc.originalText), doc.segments.flatMap(s => citations(s.original)))) errors.push('The original citation inventory no longer matches the source.');
+    return {ok: errors.length === 0, errors, original: citations(doc.originalText).length, added: doc.segments.reduce((n, s) => n + s.added.length, 0), current: citations(exportText(doc)).length};
+  }
+
+  function parts(text) {
+    const spans = citationSpans(text);
+    const result = [];
+    let start = 0;
+    for (let i = 0; i < text.length; i++) {
+      const span = spans.find(s => s.start === i);
+      if (span) { i = span.end - 1; continue; }
+      if (!/[,;:]/.test(text[i])) continue;
+      if (text[i] === ',' && /\d/.test(text[i - 1] || '') && /\d/.test(text[i + 1] || '')) continue;
+      if (text[i] === ':' && /\w/.test(text[i + 1] || '')) continue;
+      let end = i + 1;
+      while (text[end] === ' ') end++;
+      // Keep immediately following citations with the clause they support.
+      while (true) {
+        const follow = spans.find(s => s.start === end);
+        if (!follow) break;
+        end = follow.end;
+        while (text[end] === ' ') end++;
+      }
+      if (end - start > 9 && text.length - end > 9) { result.push(text.slice(start, end)); start = end; }
+    }
+    result.push(text.slice(start));
+    return result;
+  }
+
+  function scientificChanges(original, draft) {
+    const a = proseOnly(original), b = proseOnly(draft);
+    const extract = (text, regex) => (text.match(regex) || []);
+    const diff = (before, after) => {
+      const remain = after.slice(), removed = [];
+      for (const token of before) { const at = remain.indexOf(token); if (at < 0) removed.push(token); else remain.splice(at, 1); }
+      return {removed, added: remain};
+    };
+    const changes = [];
+    const number = /[<>≤≥]?[+-]?\d+(?:[.,]\d+)*(?:[eE][+-]?\d+)?(?:\s?(?:%|Å²?|μm|µm|mm|mg|mL|kg|years?|months?))?/g;
+    const technical = /\b(?:NM_\d+(?:\.\d+)?|[cp]\.\(?[A-Za-z0-9_().>+-]+|[A-Z][A-Z0-9-]{1,})\b/g;
+    const certainty = /\b(?:no|not|without|never|may|might|could|likely|unlikely|significant|nonsignificant|non-significant|higher|lower|more|less)\b/gi;
+    for (const [label, regex] of [['Numbers / units', number], ['Terms / abbreviations', technical], ['Negation / certainty', certainty]]) {
+      const difference = diff(extract(a, regex), extract(b, regex));
+      if (difference.removed.length || difference.added.length) changes.push({label, ...difference});
+    }
+    return changes;
+  }
+
+  function localIssues(text, structured = false) {
+    const plain = masked(text), issues = [];
+    const occupied = citationSpans(text);
+    const add = (kind, title, detail, start, end, replacement) => {
+      if (occupied.some(s => start < s.end && end > s.start)) return;
+      if (text.slice(start, end) === replacement) return;
+      const candidate = text.slice(0, start) + replacement + text.slice(end);
+      if (!equal(citations(text), citations(candidate))) return;
+      issues.push({kind, title, detail, start, end, replacement, before: text.slice(start, end)});
+    };
+    const scan = (regex, callback) => { for (const m of plain.matchAll(regex)) callback(m); };
+    if (!structured) {
+      scan(/\S([ \t]{2,})(?=\S)/g, m => add('spacing', 'Repeated spaces', 'Use one space between words. Check intentional alignment first.', m.index + 1, m.index + m[0].length, ' '));
+      scan(/[ \t]+(?=[,.;:!?])/g, m => add('spacing', 'Space before punctuation', 'Punctuation usually follows the preceding word directly.', m.index, m.index + m[0].length, ''));
+      scan(/[,;](?=[A-Za-z])/g, m => add('spacing', 'Missing space', 'Add a space after punctuation.', m.index + 1, m.index + 1, ' '));
+      scan(/[.!?](?=[A-Z][a-z])/g, m => {
+        if (/\b(?:p|c|e|i)\.$/i.test(plain.slice(0, m.index + 1))) return;
+        add('spacing', 'Possible missing sentence space', 'Review technical notation before adding a space.', m.index + 1, m.index + 1, ' ');
+      });
+    }
+    scan(/\b([\p{L}]+)[ \t]+\1\b/giu, m => add('grammar', 'Repeated word', 'Check whether this word was repeated accidentally.', m.index, m.index + m[0].length, m[1]));
+    scan(/\b(patients|participants|individuals|carriers|eyes|results|findings)\s+(was|is|has)\b/gi, m => {
+      const replacement = {was: 'were', is: 'are', has: 'have'}[m[2].toLowerCase()];
+      add('grammar', 'Possible subject–verb agreement', 'This plural subject usually takes a plural verb.', m.index, m.index + m[0].length, m[1] + ' ' + replacement);
+    });
+    scan(/\b(patient|participant|individual|carrier|eye|result|finding)\s+(were|are|have)\b/gi, m => {
+      const replacement = {were: 'was', are: 'is', have: 'has'}[m[2].toLowerCase()];
+      add('grammar', 'Possible subject–verb agreement', 'Review whether this subject is singular.', m.index, m.index + m[0].length, m[1] + ' ' + replacement);
+    });
+    scan(/\b(an)\s+(study|patient|result|significant|clinical)\b/gi, m => add('grammar', 'Possible article error', 'These words usually take “a”.', m.index, m.index + m[1].length, m[1] === 'An' ? 'A' : 'a'));
+    scan(/\b(a)\s+(analysis|effect|increase|insertion|individual|observation|unpaired)\b/gi, m => add('grammar', 'Possible article error', 'These words usually take “an”.', m.index, m.index + m[1].length, m[1] === 'A' ? 'An' : 'an'));
+    scan(/\b(with) age ranging\b/gi, m => add('grammar', 'Possible wording error', 'For several people, use “ages ranging”.', m.index, m.index + m[0].length, m[1] + ' ages ranging'));
+    scan(/\b(less)\s+(patients|participants|cases|eyes)\b/gi, m => add('grammar', 'Countable noun', '“Fewer” usually fits countable groups.', m.index, m.index + m[1].length, m[1] === 'Less' ? 'Fewer' : 'fewer'));
+    scan(/\b(was|were) showed\b/gi, m => add('grammar', 'Past participle', 'The passive form is usually “shown”.', m.index, m.index + m[0].length, m[1] + ' shown'));
+    scan(/\bbetween (\d+(?:\.\d+)?) to (\d+(?:\.\d+)?)\b/gi, m => add('grammar', 'Range wording', 'Use “between … and …”.', m.index, m.index + m[0].length, m[0].replace(/ to /, ' and ')));
+    return issues.sort((a, b) => a.start - b.start);
+  }
+
+  function replaceProse(text, find, replacement, caseSensitive = false) {
+    if (!find) return {text, count: 0};
+    const expression = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), caseSensitive ? 'g' : 'gi');
+    let end = 0, result = '', count = 0;
+    const replace = value => value.replace(expression, () => { count++; return replacement; });
+    for (const span of citationSpans(text)) { result += replace(text.slice(end, span.start)) + span.text; end = span.end; }
+    result += replace(text.slice(end));
+    return {text: result, count};
+  }
+
+  function diffTokens(before, after) {
+    const tokenize = text => text.match(/\[[^\]\r\n]*\]|\s+|[^\s\[]+|\[/g) || [];
+    const a = tokenize(before), b = tokenize(after);
+    if (a.length * b.length > 200000) return [{type: 'removed', text: before}, {type: 'added', text: after}];
+    const rows = Array.from({length: a.length + 1}, () => new Uint16Array(b.length + 1));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) rows[i][j] = a[i] === b[j] ? rows[i + 1][j + 1] + 1 : Math.max(rows[i + 1][j], rows[i][j + 1]);
+    const result = []; let i = 0, j = 0;
+    const push = (type, text) => { if (result.at(-1)?.type === type) result.at(-1).text += text; else result.push({type, text}); };
+    while (i < a.length || j < b.length) {
+      if (i < a.length && j < b.length && a[i] === b[j]) { push('same', a[i++]); j++; }
+      else if (j < b.length && (i >= a.length || rows[i][j + 1] >= rows[i + 1][j])) push('added', b[j++]);
+      else push('removed', a[i++]);
+    }
+    return result;
+  }
+
+  function safeName(name) { return String(name).replace(/[\x00-\x1f<>:"/\\|?*]/g, '_').replace(/^\.+/, '').slice(0, 160).replace(/(?:\.txt)?$/i, '.txt') || 'Untitled.txt'; }
+
+  function makeZip(files) {
+    const encoder = new TextEncoder(), chunks = [], directory = [];
+    let offset = 0;
+    const crc = bytes => { let value = -1; for (const byte of bytes) { value ^= byte; for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ (0xedb88320 & -(value & 1)); } return (value ^ -1) >>> 0; };
+    const header = size => { const bytes = new Uint8Array(size); return {bytes, view: new DataView(bytes.buffer)}; };
+    const names = new Set();
+    for (const file of files) {
+      let name = safeName(file.name), n = 2;
+      while (names.has(name.toLowerCase())) name = safeName(file.name).replace(/\.txt$/i, ' (' + n++ + ').txt');
+      names.add(name.toLowerCase());
+      const filename = encoder.encode(name), data = encoder.encode(file.text), checksum = crc(data), local = header(30);
+      local.view.setUint32(0, 0x04034b50, true); local.view.setUint16(4, 20, true); local.view.setUint16(6, 0x0800, true);
+      local.view.setUint16(12, 33, true); local.view.setUint32(14, checksum, true); local.view.setUint32(18, data.length, true); local.view.setUint32(22, data.length, true); local.view.setUint16(26, filename.length, true);
+      chunks.push(local.bytes, filename, data);
+      const central = header(46);
+      central.view.setUint32(0, 0x02014b50, true); central.view.setUint16(4, 20, true); central.view.setUint16(6, 20, true); central.view.setUint16(8, 0x0800, true);
+      central.view.setUint16(14, 33, true); central.view.setUint32(16, checksum, true); central.view.setUint32(20, data.length, true); central.view.setUint32(24, data.length, true); central.view.setUint16(28, filename.length, true); central.view.setUint32(42, offset, true);
+      directory.push(central.bytes, filename); offset += 30 + filename.length + data.length;
+    }
+    const directorySize = directory.reduce((n, bytes) => n + bytes.length, 0), end = header(22);
+    end.view.setUint32(0, 0x06054b50, true); end.view.setUint16(8, files.length, true); end.view.setUint16(10, files.length, true); end.view.setUint32(12, directorySize, true); end.view.setUint32(16, offset, true);
+    const all = [...chunks, ...directory, end.bytes];
+    const result = new Uint8Array(all.reduce((n, bytes) => n + bytes.length, 0)); let cursor = 0;
+    for (const bytes of all) { result.set(bytes, cursor); cursor += bytes.length; }
+    return result;
+  }
+
+  function parseNbib(text) {
+    const records = [], skipped = [];
+    const chunks = text.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n').split(/\n(?=PMID\s*-)/);
+    for (const raw of chunks) {
+      if (!raw.trim()) continue;
+      const fields = {}; let key = null;
+      for (const line of raw.split('\n')) {
+        const match = line.match(/^([A-Z0-9]{2,4})\s*-\s?(.*)$/);
+        if (match) { key = match[1]; (fields[key] ||= []).push(match[2].trim()); }
+        else if (/^\s+\S/.test(line) && key) fields[key][fields[key].length - 1] += ' ' + line.trim();
+      }
+      const pmid = fields.PMID?.[0]?.trim();
+      if (!/^\d{5,9}$/.test(pmid || '')) { skipped.push(raw.slice(0, 90)); continue; }
+      records.push({pmid, title: fields.TI?.[0] || 'Untitled record', authors: fields.FAU || fields.AU || [], journal: fields.TA?.[0] || fields.JT?.[0] || '', year: fields.DP?.[0]?.match(/\d{4}/)?.[0] || '', doi: [...(fields.AID || []), ...(fields.LID || [])].find(x => /\[doi\]/i.test(x))?.replace(/\s*\[doi\]/i, '') || '', abstract: (fields.AB || []).join(' '), raw: raw.trim() + '\n\n'});
+    }
+    return {records, skipped};
+  }
+  function pmidsIn(text) {
+    return citations(text).flatMap(token => /^\[\s*(?:PMID\s*:\s*)?\d{5,9}(?:\s*[,;]\s*\d{5,9})*\s*\]$/i.test(token) ? token.match(/\d{5,9}/g) : []);
+  }
+
+  function validateMeaning(value, source) {
+    const plain = proseOnly(source);
+    if (!value || typeof value.essence !== 'string' || typeof value.purpose !== 'string' || !Array.isArray(value.keyPoints) || !value.keyPoints.length || value.keyPoints.length > 10 || !Array.isArray(value.qualifications) || !Array.isArray(value.doNotLose)) throw new Error('The meaning response is incomplete.');
+    const content = [value.essence, value.purpose, ...value.doNotLose];
+    for (const item of [...value.keyPoints, ...value.qualifications]) {
+      if (!item || typeof item.point !== 'string' || typeof item.sourceQuote !== 'string' || !item.sourceQuote.trim() || !plain.includes(item.sourceQuote)) throw new Error('A meaning point has no exact supporting source quote.');
+      content.push(item.point, item.sourceQuote);
+    }
+    if (content.some(s => typeof s !== 'string' || s.length > 7000 || /[\[\]]/.test(s))) throw new Error('The meaning response contains unsupported citation text.');
+    const number = /\d+(?:[.,]\d+)*/g, sourceNumbers = new Set(plain.match(number) || []);
+    if (content.some(s => (s.match(number) || []).some(n => !sourceNumbers.has(n)))) throw new Error('The meaning response introduced a number absent from the passage.');
+    return {essence: value.essence, purpose: value.purpose, keyPoints: value.keyPoints.map(x => ({point: x.point, sourceQuote: x.sourceQuote})), qualifications: value.qualifications.map(x => ({point: x.point, sourceQuote: x.sourceQuote})), doNotLose: value.doNotLose};
+  }
+  function validateWorkspace(value) {
+    if (!value || value.format !== 'manuscript-txt-studio' || ![1,2].includes(value.version) || !Array.isArray(value.docs) || value.docs.length > 200) throw new Error('This is not a supported Manuscript TXT Studio backup.');
+    for (const doc of value.docs) {
+      if (!doc || typeof doc.id !== 'string' || typeof doc.name !== 'string' || typeof doc.originalText !== 'string' || typeof doc.prefix !== 'string' || !['\n', '\r\n', '\r'].includes(doc.newline) || !Array.isArray(doc.segments) || !doc.segments.length) throw new Error('A document in this backup is incomplete.');
+      for (const s of doc.segments) {
+        if (!s || !['id', 'original', 'draft', 'after'].every(k => typeof s[k] === 'string') || !Array.isArray(s.locked) || !Array.isArray(s.added) || ![...s.locked, ...s.added].every(x => typeof x === 'string')) throw new Error('A sentence in this backup is incomplete.');
+      }
+      if (!auditDocument(doc).ok) throw new Error('Citation integrity failed in ' + doc.name + '. The backup has not been loaded.');
+      doc.checkpoints = Array.isArray(doc.checkpoints) ? doc.checkpoints.slice(-5) : [];
+      doc.name = safeName(doc.name);
+      doc.target = Math.max(0, Math.min(1000000, Number(doc.target) || 0));
+      if (doc.continuous) {
+        doc.continuous.note = typeof doc.continuous.note === 'string' ? doc.continuous.note : '';
+        doc.continuous.meanings = (Array.isArray(doc.continuous.meanings) ? doc.continuous.meanings : []).filter(x => x && typeof x.source === 'string' && x.result).filter(x => { try { validateMeaning(x.result, x.source); return true; } catch { return false; } }).slice(-25);
+      }
+    }
+    if (new Set(value.docs.map(d => d.id)).size !== value.docs.length) throw new Error('Duplicate document identifiers in backup.');
+    for (const doc of value.docs) {
+      if (new Set(doc.segments.map(s => s.id)).size !== doc.segments.length) throw new Error('Duplicate sentence identifiers in backup.');
+      doc.notes = typeof doc.notes === 'string' ? doc.notes : '';
+      for (const s of doc.segments) s.note = typeof s.note === 'string' ? s.note : '';
+      doc.checkpoints = doc.checkpoints.filter(cp => cp && typeof cp.label === 'string' && cp.snapshot && Array.isArray(cp.snapshot.segments));
+    }
+    value.library = Array.isArray(value.library) ? value.library.filter(r => r && /^\d{5,9}$/.test(r.pmid) && typeof r.raw === 'string' && typeof r.title === 'string').map(r => ({...r, authors: Array.isArray(r.authors) ? r.authors.filter(a => typeof a === 'string') : [], journal: String(r.journal || ''), year: String(r.year || ''), doi: String(r.doi || ''), abstract: String(r.abstract || '')})) : [];
+    return value;
+  }
+
+  root.MSTCore = Object.freeze({uid, citationSpans, citations, proseOnly, wordCount, parseDocument, exportText, enableContinuous, updateContinuous, insertContinuousCitation, paragraphAt, validateMeaning, validateEdit, auditDocument, parts, scientificChanges, localIssues, replaceProse, diffTokens, safeName, makeZip, parseNbib, pmidsIn, validateWorkspace});
+})(globalThis);
+</script>
+  <script>(function () {
+  'use strict';
+  const C=globalThis.MSTCore, $=id=>document.getElementById(id), KEY='manuscript-txt-studio-v1';
+  const h=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+  const btn=(text,action,extra='')=>'<button type="button" class="button '+extra+'" data-action="'+action+'">'+text+'</button>';
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  const rich=text=>{let out='',end=0;for(const s of C.citationSpans(text)){out+=h(text.slice(end,s.start))+'<span class="citation-chip">'+h(s.text)+'</span>';end=s.end;}return out+h(text.slice(end));};
+  let state={docs:[],library:[],activeId:null,fontSize:21,encoding:'auto'},timer,toastTimer,checkTimer,history=new Map(),lastHistory=0;
+  let positions=new Map(),search='',pendingBackup=null,referencePosition=null,localAnalyzer=false,analyzing=null,analysisError='',pendingSource=null,unreadable=null;
+  let currentIssues=[],dismissed=new Set(),diffOpen=false;
+  const doc=()=>state.docs.find(d=>d.id===state.activeId);
+  const continuous=d=>C.enableContinuous(d);
+  const screen=d=>C.exportText(d).replace(/\r\n|\r/g,'\n');
+  const storage=(d,text)=>text.replace(/\r\n|\r|\n/g,d.newline);
+  const dirty=d=>C.exportText(d)!==d.lastExportText;
+  const stamp=()=>new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);
+  const workspace=()=>({format:'manuscript-txt-studio',version:2,...state,savedAt:new Date().toISOString()});
+
+  function toast(message,error=false){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=message;$('toast').className='toast'+(error?' error':'');toastTimer=setTimeout(()=>$('toast').hidden=true,error?9000:4500);}
+  function persist(){clearTimeout(timer);if(unreadable!==null){$('save-status').textContent='Recovery needed · Settings';return;}try{localStorage.setItem(KEY,JSON.stringify(workspace()));$('save-status').textContent='Saved in this browser';}catch{$('save-status').textContent='Export a backup · storage full';toast('Browser storage is unavailable or full. Download a workspace backup to preserve this draft.',true);}}
+  function saveSoon(){$('save-status').textContent='Saving…';clearTimeout(timer);timer=setTimeout(persist,500);}
+  function download(name,data,type='text/plain;charset=utf-8'){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+  function snapshot(d){return clone({name:d.name,target:d.target,prefix:d.prefix,newline:d.newline,segments:d.segments,continuous:continuous(d)});}
+  function remember(force=false){const d=doc();if(!d)return;const t=Date.now();if(!force&&t-lastHistory<800)return;const item=history.get(d.id)||{undo:[],redo:[]};item.undo.push(snapshot(d));item.undo=item.undo.slice(-60);item.redo=[];history.set(d.id,item);lastHistory=t;}
+  function restore(d,value){const candidate={...d,...clone(value)};if(!value.continuous)delete candidate.continuous;C.enableContinuous(candidate);if(!C.auditDocument(candidate).ok)throw new Error('Citation integrity check failed for this checkpoint.');Object.assign(d,candidate);}
+  function undo(redo=false){const d=doc(),item=history.get(d?.id);if(!item)return;const from=redo?item.redo:item.undo,to=redo?item.undo:item.redo;if(!from.length)return;to.push(snapshot(d));restore(d,from.pop());lastHistory=0;saveSoon();render();}
+  function checkpoint(label){const d=doc();if(!d)return;(d.checkpoints||=[]).push({id:C.uid(),label:label||'Checkpoint',time:Date.now(),snapshot:snapshot(d)});d.checkpoints=d.checkpoints.slice(-5);saveSoon();}
+  function audit(docs=[doc()]){for(const d of docs.filter(Boolean)){const result=C.auditDocument(d);if(!result.ok){toast('Export stopped: '+result.errors[0],true);return false;}}return true;}
+  function saveTxt(){const d=doc();if(!d||!audit())return;download(d.name,(d.bom?'\uFEFF':'')+C.exportText(d));d.lastExportText=C.exportText(d);saveSoon();renderFiles();toast('Downloaded '+d.name+' with exact bracketed citations.');}
+  function backup(){download('Manuscript-workspace-'+stamp()+'.json',JSON.stringify(workspace(),null,2),'application/json');toast('Backup includes full drafts, originals, meaning briefs, notes, checkpoints, and NBIB records.');}
+  async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copied.');}catch{toast('Clipboard access is unavailable. Save TXT instead.',true);}}
+  function exportAll(){if(!state.docs.length||!audit(state.docs))return;download('Manuscript-TXT-'+stamp()+'.zip',C.makeZip(state.docs.map(d=>({name:d.name,text:(d.bom?'\uFEFF':'')+C.exportText(d)}))),'application/zip');state.docs.forEach(d=>d.lastExportText=C.exportText(d));saveSoon();closeModal();renderFiles();}
+  function exportNbib(){if(!audit(state.docs))return;const used=new Set(state.docs.flatMap(d=>C.pmidsIn(C.exportText(d)))),records=state.library.filter(r=>used.has(r.pmid));if(!records.length)return toast('No cited PMIDs match an imported NBIB record.',true);download('Cited-references.nbib',records.map(r=>r.raw).join(''));toast('Exported '+records.length+' original NBIB records.');}
+
+  function modal(title,body,footer='',wide=false){closeModal();$('modal').className=wide?'wide':'';$('modal-content').innerHTML='<div class="modal-header"><h2 id="modal-title">'+h(title)+'</h2><button class="button icon-only" data-action="close-modal" aria-label="Close dialog">'+icon('close')+'</button></div><div class="modal-body">'+body+'<div id="modal-error" role="alert"></div></div>'+(footer?'<div class="modal-footer">'+footer+'</div>':'');$('modal').showModal();}
+  function closeModal(){if($('modal').open)$('modal').close();}
+  function error(message){if($('modal').open&&$('modal-error'))$('modal-error').textContent=message;else toast(message,true);}
+  function addDocument(d){if(state.docs.length>=200)throw new Error('Export this workspace before opening more than 200 files.');let name=d.name,n=2;while(state.docs.some(x=>x.name.toLowerCase()===name.toLowerCase()))name=d.name.replace(/\.txt$/i,' ('+n+++').txt');d.name=name;C.enableContinuous(d);state.docs.push(d);state.activeId=d.id;positions.set(d.id,{start:0,end:0});}
+  function newFile(){modal('New TXT file','<label class="form-field">File name<input id="new-name" value="Untitled.txt"></label><label class="form-field">Starting text (optional)<textarea id="new-text" placeholder="Paste source text and its existing citations, or start with an empty document."></textarea></label>',btn('Cancel','close-modal')+btn('Create file','create-file','primary'));$('new-name').select();}
+  async function decode(file){if(file.size>20*1024*1024)throw new Error(file.name+' exceeds 20 MB.');const bytes=new Uint8Array(await file.arrayBuffer());let encoding=state.encoding==='auto'?'utf-8':state.encoding;if(bytes[0]===255&&bytes[1]===254)encoding='utf-16le';if(bytes[0]===254&&bytes[1]===255)encoding='utf-16be';try{return {text:new TextDecoder(encoding,{fatal:true}).decode(bytes),bom:bytes[0]===239&&bytes[1]===187&&bytes[2]===191};}catch{throw new Error('Cannot decode '+file.name+'. Choose its encoding in Settings, then open it again.');}}
+  async function openTxt(files){let count=0,fail=[];for(const file of files){if(!/\.txt$/i.test(file.name))continue;try{const value=await decode(file),d=C.parseDocument(value.text,file.name);d.bom=value.bom;addDocument(d);count++;}catch(e){fail.push(e.message);}}if(count){persist();render();toast('Opened '+count+' TXT file'+(count===1?'':'s')+'. You can type anywhere in the full draft.');}if(fail.length)toast(fail[0],true);}
+  async function openNbib(files){let added=0,duplicates=0,skipped=0;const ids=new Set(state.library.map(r=>r.pmid));for(const file of files){if(!/\.nbib$/i.test(file.name))continue;try{const parsed=C.parseNbib((await decode(file)).text);skipped+=parsed.skipped.length;for(const r of parsed.records){if(ids.has(r.pmid)){duplicates++;continue;}ids.add(r.pmid);state.library.push(r);added++;}}catch(e){toast(e.message,true);}}state.library.sort((a,b)=>(b.year||'').localeCompare(a.year||'')||a.title.localeCompare(b.title));persist();renderFiles();if($('reference-results'))renderReferenceResults();toast(added+' references added'+(duplicates?' · '+duplicates+' duplicate PMIDs skipped':'')+(skipped?' · '+skipped+' missing-PMID records skipped':''));}
+  async function openBackup(file){try{const value=C.validateWorkspace(JSON.parse(await file.text()));pendingBackup=value;modal('Restore workspace?','<p>This backup contains '+value.docs.length+' files and '+value.library.length+' NBIB records. Restore replaces the current browser workspace. Download a backup first if you need both.</p>',btn('Cancel','close-modal')+btn('Back up current workspace','backup')+btn('Restore','confirm-backup','primary'));}catch(e){toast(e.message,true);}}
+
+  function paragraphRanges(text){const ranges=[];let start=0;for(const m of text.matchAll(/\n[ \t]*\n/g)){if(text.slice(start,m.index).trim())ranges.push({start,end:m.index,text:text.slice(start,m.index)});start=m.index+m[0].length;}if(text.slice(start).trim())ranges.push({start,end:text.length,text:text.slice(start)});return ranges;}
+  function renderFiles(){$('file-count').textContent=state.docs.length;$('save-button').disabled=!doc();$('library-count').textContent=state.library.length?state.library.length+' NBIB records':'Import NBIB files or a folder';$('file-list').innerHTML=state.docs.length?state.docs.map(d=>'<div class="file-row '+(d.id===state.activeId?'active':'')+'"><button class="file-select" data-action="select-file" data-id="'+h(d.id)+'">'+icon('file')+'<span class="file-text"><span class="file-name">'+h(d.name)+'</span><span class="file-meta">'+C.wordCount(C.exportText(d))+' words'+(dirty(d)?' · edited':'')+'</span></span></button><button class="file-close" data-action="close-file" data-id="'+h(d.id)+'" aria-label="Close '+h(d.name)+'">'+icon('close')+'</button></div>').join(''):'<p class="empty-small">Open your manuscript sections together, or start a new file.</p>';renderOutline();}
+  function renderOutline(){const d=doc(),ranges=d?paragraphRanges(screen(d)):[];$('outline-count').textContent=ranges.length;$('sentence-list').innerHTML=ranges.filter(r=>!search||r.text.toLowerCase().includes(search.toLowerCase())).map((r,i)=>'<button class="sentence-item" data-action="jump" data-start="'+r.start+'" data-end="'+r.end+'"><span class="number">'+String(i+1).padStart(2,'0')+'</span><span class="snippet">'+h(C.proseOnly(r.text).slice(0,100))+'</span></button>').join('')||'<p class="empty-small">The entire draft is directly editable. Navigation is optional.</p>';}
+  function stats(){const d=doc();if(!d)return '';const n=C.wordCount(C.exportText(d));return '<span><strong>'+n+'</strong> words</span><span>source '+C.wordCount(d.originalText)+'</span><label>target <input id="word-target" class="target-input" type="number" min="0" max="1000000" value="'+(d.target||'')+'" placeholder="—" aria-label="Word target"></label>'+(d.target?'<span>'+Math.abs(d.target-n)+(n>d.target?' over target':' remaining')+'</span>':'')+'<span>citations excluded</span>';}
+  function welcome(){return '<section class="welcome"><span class="eyebrow">MANUSCRIPT TXT STUDIO</span><h1>Keep writing.<br>Keep the meaning.</h1><p>Your whole draft is editable here. Select a passage when you want to examine its essence and the key points it needs to deliver.</p><div class="welcome-actions">'+btn(icon('open')+'Open TXT files','open','primary')+btn(icon('plus')+'New file','new')+'</div><div class="welcome-features"><div>'+icon('file')+'<h3>One continuous editor</h3><p>Type, select, paste, and revise anywhere in the document.</p></div><div>'+icon('book')+'<h3>A brief about meaning</h3><p>Essence, key points, evidence, and uncertainty — alongside your draft.</p></div><div>'+icon('lock')+'<h3>Exact references</h3><p>Keep [PMID] intact and insert references from your NBIB library.</p></div></div></section>';}
+  function render(){document.documentElement.style.setProperty('--reading-size',state.fontSize+'px');renderFiles();const d=doc();$('workspace-main').innerHTML=d?'<div class="document-header"><div class="row spread"><span class="eyebrow">CONTINUOUS DRAFT</span><div class="row"><button class="text-button" data-action="font-down" aria-label="Smaller text">A−</button><button class="text-button" data-action="font-up" aria-label="Larger text">A+</button></div></div><div class="row spread"><h1>'+h(d.name)+'</h1><span class="pill">'+icon('lock')+'Citations locked</span></div><div id="document-stats" class="document-statline">'+stats()+'</div></div><div class="editor-toolbar"><div class="row wrap">'+btn(icon('plus')+'Citation','references','small-button')+btn('Undo','undo','small-button')+btn('Redo','redo','small-button')+'</div><div class="row wrap">'+btn('Find','find','small-button')+btn('Audit','audit','small-button')+btn(icon('focus')+'Focus','focus','small-button')+'</div></div><section class="continuous-card"><div class="continuous-heading"><span>YOUR DRAFT · EDIT ANYWHERE</span><span>Original stays unchanged</span></div><label class="sr-only" for="document-editor">Full manuscript draft</label><textarea id="document-editor" spellcheck="true" lang="en" placeholder="Start writing your manuscript…">'+h(screen(d))+'</textarea><div id="editor-alert" class="editor-alert" role="status"></div><div class="continuous-footer"><span id="selection-status">Select text for a meaning breakdown. No block selection is needed.</span><button class="text-button" data-action="toggle-diff">'+(diffOpen?'Hide':'Show')+' changes</button></div></section><section id="diff-panel" '+(diffOpen?'':'hidden')+'><h3>Original → current draft</h3><div id="diff-content" class="diff-content">'+(diffOpen?diffHtml(d):'')+'</div></section><p class="editor-footnote">Protected references retain their exact text, count, and order. You control the wording around them.</p>':welcome();renderInspector();}
+  function diffHtml(d){return C.diffTokens(d.originalText,C.exportText(d)).map(t=>'<span class="'+(t.type==='added'?'diff-added':t.type==='removed'?'diff-removed':'')+'">'+h(t.text)+'</span>').join('');}
+  function scope(){const d=doc();if(!d)return {text:'',start:0,end:0};const pos=positions.get(d.id)||{start:0,end:0};return C.paragraphAt(screen(d),pos.start,pos.end);}
+  function pointHtml(point,i,qualification=false){return '<div class="meaning-point"><span class="point-number">'+(qualification?'!':String(i+1).padStart(2,'0'))+'</span><div><p>'+h(point.point)+'</p><details><summary>Source support</summary><blockquote>'+h(point.sourceQuote)+'</blockquote></details></div></div>';}
+  function renderMeaning(){const d=doc();if(!d)return '';const data=continuous(d),item=data.meanings.find(x=>x.id===data.activeMeaning)||data.meanings.at(-1),range=scope();let output='';
+    if(item){const result=item.result;output='<div class="meaning-result"><span class="eyebrow">ESSENCE</span><p class="essence">'+h(result.essence)+'</p><p class="passage-purpose">'+h(result.purpose)+'</p><h4>Key points to deliver</h4>'+result.keyPoints.map((x,i)=>pointHtml(x,i)).join('')+(result.qualifications.length?'<h4>Qualifications to preserve</h4>'+result.qualifications.map((x,i)=>pointHtml(x,i,true)).join(''):'')+(result.doNotLose.length?'<h4>Do not lose during rewriting</h4><ul class="meaning-constraints">'+result.doNotLose.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul>':'')+'<details class="pinned-source"><summary>Passage used for this brief</summary><div>'+rich(item.source)+'</div></details><p class="microcopy">This brief stays pinned while you rewrite. Analyze again to work from a different passage.</p></div>';}
+    else output='<div class="meaning-empty"><h3>What needs to come across?</h3><p>Analyze a passage to extract its central message, supporting points, and qualifications. The breakdown follows the meaning across sentences.</p><div class="meaning-placeholders"><span>Essence</span><span>Key points</span><span>Qualifications</span></div></div>';
+    return '<div class="inspector-heading"><div><span class="eyebrow">MEANING BRIEF</span><h2>What the passage needs to say</h2></div></div><div class="analysis-control"><span id="scope-label">'+(range.selected?'Selected passage':'Current paragraph')+' · '+C.wordCount(range.text)+' words</span><button class="button primary analyze-button" data-action="analyze" '+(analyzing?'disabled':'')+'>'+(analyzing?'Analyzing…':'Analyze meaning')+'</button><p class="microcopy">'+(localAnalyzer?'Uses your Codex login. Only this passage is sent when you click Analyze; reference strings are removed first.':'Automatic analysis is available in the local app. You can write your own meaning notes here offline.')+'</p>'+(analysisError?'<p class="analysis-error">'+h(analysisError)+'</p>':'')+(analyzing?'<p class="microcopy">You can keep writing while the analysis finishes.</p>':'')+'</div>'+output+'<details class="intent-notes" '+(data.note?'open':'')+'><summary>Your essence / key-point notes</summary><textarea id="meaning-notes" class="note-area" placeholder="What must this passage convey? What must survive the rewrite?">'+h(data.note)+'</textarea><p class="microcopy">Notes and briefs are saved in workspace backups, outside manuscript TXT.</p></details>';
+  }
+  function renderInspector(){const d=doc();if(!d){$('review-panel').innerHTML='<div class="inspector-heading"><span class="eyebrow">WRITE WITHOUT SWITCHING</span><h2>Draft and meaning, together.</h2></div><p class="muted">Open a TXT file to begin. The full draft is editable immediately. Source text, meaning analysis, citations, and review tools stay beside it.</p>';return;}
+    $('review-panel').innerHTML='<details class="original-panel"><summary>Original source <span>read only</span></summary><textarea class="original-text" aria-label="Original source text" readonly>'+h(d.originalText)+'</textarea></details><section class="meaning-panel" id="meaning-panel">'+renderMeaning()+'</section><details class="review-details"><summary>Spacing / grammar suggestions <span id="check-count"></span></summary><div id="local-checks"></div><p class="microcopy">Conservative local rules plus browser spellcheck. Apply suggestions individually.</p></details><details class="review-details"><summary>Scientific details changed <span id="facts-count"></span></summary><div id="scientific-checks"></div></details>';renderChecks();}
+  function renderChecks(){const d=doc();if(!d||!$('local-checks'))return;const text=screen(d);currentIssues=C.localIssues(text).filter(i=>!dismissed.has(d.id+'|'+i.start+'|'+i.title+'|'+text));$('check-count').textContent=currentIssues.length;$('local-checks').innerHTML=currentIssues.slice(0,35).map((x,i)=>'<div class="review-card"><h3>'+h(x.title)+'</h3><p>'+h(x.detail)+'</p><div class="suggestion-before">'+h(x.before||'(missing space)')+'</div><div class="suggestion-after">'+h(x.replacement||'(remove space)')+'</div><div class="row">'+ '<button class="button small-button" data-action="apply-issue" data-index="'+i+'">Apply</button><button class="text-button" data-action="dismiss-issue" data-index="'+i+'">Dismiss</button></div></div>').join('')||'<p class="microcopy">No local rule matches. Browser spellcheck is enabled in the full draft.</p>';const changes=C.scientificChanges(d.originalText,C.exportText(d));$('facts-count').textContent=changes.length;$('scientific-checks').innerHTML=changes.map(x=>'<div class="review-card"><h3>'+h(x.label)+'</h3><p>Removed / changed</p><div>'+x.removed.map(v=>'<span class="facts-token removed">'+h(v)+'</span>').join('')+'</div><p>Added / changed</p><div>'+x.added.map(v=>'<span class="facts-token added">'+h(v)+'</span>').join('')+'</div></div>').join('')||'<p class="microcopy">No changes detected in tracked scientific tokens.</p>';}
+  function updateStatus(){const d=doc();if(!d)return;if($('document-stats'))$('document-stats').innerHTML=stats();renderFiles();renderChecks();if(diffOpen&&$('diff-content'))$('diff-content').innerHTML=diffHtml(d);updateScopeLabel();}
+  function updateScopeLabel(){const range=scope();if($('scope-label'))$('scope-label').textContent=(range.selected?'Selected passage':'Current paragraph')+' · '+C.wordCount(range.text)+' words';if($('selection-status'))$('selection-status').textContent=range.selected?C.wordCount(range.text)+' words selected · Analyze meaning works on this passage.':'Type anywhere. Analyze meaning works on the paragraph at your cursor.';}
+  function setDraft(text,force=false){const d=doc();if(!d||!C.citations(text).every((x,i)=>x===continuous(d).locked[i])||C.citations(text).length!==continuous(d).locked.length)return false;if(screen(d)===text)return true;remember(force);if(!C.updateContinuous(d,storage(d,text)))return false;saveSoon();return true;}
+  async function analyze(){const d=doc(),range=scope();if(!d||analyzing)return;if(!localAnalyzer){analysisError='Open the local editor at http://127.0.0.1:8766 for model-backed meaning analysis. The offline HTML still supports full editing and your own meaning notes.';$('meaning-panel').innerHTML=renderMeaning();return;}if(!range.text.trim()||range.text.length>18000){analysisError='Select a nonempty passage of up to 18,000 characters.';$('meaning-panel').innerHTML=renderMeaning();return;}const source=range.text,documentId=d.id;analyzing=documentId;analysisError='';$('meaning-panel').innerHTML=renderMeaning();try{const response=await fetch('/api/meaning',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source})});const value=await response.json();if(!response.ok)throw new Error(value.error||'Meaning analysis failed.');const result=C.validateMeaning(value.result,source),target=state.docs.find(x=>x.id===documentId);if(target){const data=continuous(target),item={id:C.uid(),source,result,created:Date.now()};data.meanings.push(item);data.meanings=data.meanings.slice(-25);data.activeMeaning=item.id;saveSoon();toast('Meaning brief ready. The draft and its citations were not modified.');}}catch(e){analysisError=e.message;}finally{analyzing=null;if(doc()?.id===documentId&&$('meaning-panel'))$('meaning-panel').innerHTML=renderMeaning();}}
+
+  function referenceHtml(r){return '<article class="reference-record"><div class="row spread"><span class="pill">PMID '+h(r.pmid)+'</span><span class="muted">'+h(r.year)+'</span></div><h3>'+h(r.title)+'</h3><p class="reference-meta">'+h((r.authors||[]).slice(0,3).join('; '))+'<br>'+h(r.journal)+'</p>'+(doc()?'<button class="button small-button primary" data-action="insert-pmid" data-pmid="'+h(r.pmid)+'">Insert ['+h(r.pmid)+']</button>':'')+(r.abstract?'<details><summary>Abstract</summary><p>'+h(r.abstract)+'</p></details>':'')+'</article>';}
+  function renderReferenceResults(){const q=($('reference-search')?.value||'').toLowerCase();const list=state.library.filter(r=>[r.pmid,r.title,...(r.authors||[]),r.year,r.journal,r.abstract].join(' ').toLowerCase().includes(q));$('reference-results').innerHTML=list.length?'<p class="microcopy">'+list.length+' matching records'+(list.length>60?' · first 60 shown':'')+'</p>'+list.slice(0,60).map(referenceHtml).join(''):'<p class="muted">Import NBIB files or choose the folder containing your references. PMIDs are read directly from those records.</p>';}
+  function references(){const d=doc(),pos=d?positions.get(d.id):null;referencePosition=d?{docId:d.id,position:pos?.seen?pos.end:screen(d).length}:null;modal('References & exact [PMID] insertion','<div class="row wrap">'+btn(icon('open')+'NBIB folder','nbib-folder','small-button primary')+btn('NBIB files','nbib-files','small-button')+btn('Export cited NBIB','export-nbib','small-button')+'</div><label class="search-field library-search">'+icon('search')+'<input id="reference-search" type="search" placeholder="Search title, author, PMID, or year…" aria-label="Search NBIB references"></label><div id="reference-results"></div>'+(d?'<details class="manual-reference"><summary>Enter an exact bracketed citation yourself</summary><label class="form-field">Reference token<input id="manual-citation" placeholder="Paste the exact [PMID] or an existing EndNote field"></label>'+btn('Insert entered citation','insert-manual','small-button')+'</details>':''),'',true);renderReferenceResults();$('reference-search').focus();}
+  function insertReference(token){const d=state.docs.find(x=>x.id===referencePosition?.docId)||doc();if(!d)return;state.activeId=d.id;const position=referencePosition?.docId===d.id?referencePosition.position:screen(d).length;remember(true);const after=C.insertContinuousCitation(d,token,storage(d,screen(d).slice(0,position)).length);if(!C.auditDocument(d).ok)throw new Error('Citation insertion did not pass integrity checks.');const end=C.exportText(d).slice(0,after).replace(/\r\n|\r/g,'\n').length;positions.set(d.id,{start:end,end,seen:true});closeModal();saveSoon();render();focusDraft(end,end);toast('Inserted '+token+' exactly.');}
+  function focusDraft(start,end=start){const editor=$('document-editor');if(!editor)return;editor.focus();editor.setSelectionRange(start,end);positions.set(doc().id,{start,end,seen:true});updateScopeLabel();}
+  function citationAudit(){const d=doc();if(!d)return;const result=C.auditDocument(d),tokens=C.citationSpans(C.exportText(d)),pmids=C.pmidsIn(C.exportText(d)),ids=[...new Set(pmids)],library=new Map(state.library.map(r=>[r.pmid,r]));modal('Citation audit','<div class="audit-summary"><div class="audit-stat"><strong>'+result.original+'</strong><span>original citation groups</span></div><div class="audit-stat"><strong>'+result.added+'</strong><span>manually added groups</span></div><div class="audit-stat"><strong>'+ids.filter(id=>library.has(id)).length+'/'+ids.length+'</strong><span>PMIDs with imported NBIB</span></div></div><p>'+h(result.ok?'All protected reference strings match the approved inventory in the same order.':result.errors.join(' '))+'</p><p class="microcopy">Rewriting can change surrounding wording. Review each citation’s relationship to the claim you intend it to support.</p>'+tokens.map((t,i)=>{const id=C.pmidsIn(t.text)[0],record=id?library.get(id):null;return '<div class="audit-reference"><strong>'+h(t.text)+'</strong><p>'+h(C.exportText(d).slice(Math.max(0,t.start-200),t.start))+'</p>'+(id?'<small>'+(record?h(record.title):'Matching NBIB record not imported')+'</small>':'<small>Protected source bracket group</small>')+'</div>';}).join(''),btn('Done','close-modal'),true);}
+  function findDialog(){if(!doc())return;modal('Find & replace in this file','<label class="form-field">Find<input id="find-text"></label><label class="form-field">Replace with<input id="replace-text"></label><label><input id="find-case" type="checkbox"> Match case</label><p id="find-preview">Protected reference strings are excluded from replacements.</p>',btn('Cancel','close-modal')+btn('Replace prose','apply-replace','primary'));$('find-text').focus();}
+  function checkpointDialog(){const d=doc();if(!d)return;modal('Version checkpoints','<label class="form-field">Checkpoint name<input id="checkpoint-name" placeholder="Before revising the argument"></label>'+btn('Save checkpoint','save-checkpoint','primary')+'<p class="microcopy">Up to five checkpoints per file, included in workspace backups.</p>'+[...(d.checkpoints||[])].reverse().map(x=>'<div class="checkpoint-row"><div><strong>'+h(x.label)+'</strong><small>'+h(new Date(x.time).toLocaleString())+'</small></div><button class="button small-button" data-action="restore-checkpoint" data-id="'+h(x.id)+'">Restore</button></div>').join(''),btn('Done','close-modal'));}
+  function workspaceDialog(){modal('Workspace tools','<div class="modal-menu">'+[['audit','Citation audit','Review exact citation strings and their current context.'],['backup','Download workspace backup','Keep drafts, originals, meaning briefs, notes, and references.'],['restore-backup','Restore a workspace','Open an exported workspace JSON backup.'],['export-all','Export all TXT files','Download one ZIP with each open section.'],['combine','Combine manuscript','Export sections in sidebar order as one TXT.'],['export-nbib','Export cited NBIB','Keep the original records for cited PMIDs.'],['checkpoints','Version checkpoints','Save or restore a full-draft checkpoint.'],['file-settings','File settings','Rename and reorder sections.'],['settings','Editor settings','Text size and import encoding.']].map(([a,t,p])=>'<button class="menu-tile" data-action="'+a+'"><strong>'+t+'</strong><span>'+p+'</span></button>').join('')+'</div>',btn('Done','close-modal'));}
+  function settingsDialog(){modal('Editor settings','<label class="form-field">Text size<select id="font-setting">'+[18,20,21,22,24,26,28].map(n=>'<option value="'+n+'" '+(state.fontSize===n?'selected':'')+'>'+n+' px</option>').join('')+'</select></label><label class="form-field">Import encoding<select id="encoding-setting">'+[['auto','Auto: UTF-8 / Unicode BOM'],['utf-8','UTF-8'],['big5','Traditional Chinese (Big5)'],['windows-1252','Western (Windows-1252)'],['utf-16le','UTF-16 little endian']].map(([v,l])=>'<option value="'+v+'" '+(state.encoding===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label><p>Editing, citation checks, imports, and backups run in your browser. Analyze meaning sends only the selected passage or current paragraph through your local Codex login, only when clicked. Its reference strings are removed first.</p>'+(unreadable!==null?'<p>The previous autosave has been kept for recovery.</p>'+btn('Download recovery copy','recovery','small-button')+btn('Resume autosave','resume-autosave','small-button'):''),btn('Cancel','close-modal')+btn('Save settings','save-settings','primary'));}
+  function fileSettings(){const d=doc();if(!d)return;modal('File settings','<label class="form-field">File name<input id="file-name" value="'+h(d.name)+'"></label><label class="form-field">Word target<input id="file-target" type="number" min="0" value="'+d.target+'"></label><div class="row">'+btn('Move up','move-up','small-button')+btn('Move down','move-down','small-button')+'</div>',btn('Cancel','close-modal')+btn('Save','save-file-settings','primary'));}
+  function help(){modal('Write directly. Keep the meaning beside you.','<div class="help-section"><h3>One continuous draft</h3><p>Open several TXT files, or create a file and paste text. Click anywhere in the full draft and type. There are no sentence blocks to activate and no writing tabs to alternate between.</p></div><div class="help-section"><h3>Meaning-based breakdown</h3><p>Select a passage, or place the cursor in a paragraph, then click Analyze meaning. The local app uses your existing Codex login to extract the essence, key points, and qualifications, with exact supporting source quotes. The brief remains pinned while you rewrite. This is semantic analysis, not grammar splitting.</p></div><div class="help-section"><h3>Your citations remain protected</h3><p>All bracket groups retain their exact text, count, and order during typing, pasting, and Find / replace. Import NBIB files or a folder and insert the exact PMID from a record. No model-generated references enter the manuscript.</p></div><div class="help-section"><h3>Local and offline use</h3><p>The local app at 127.0.0.1:8766 includes automatic meaning analysis. The standalone HTML and private static site support editing, notes, references, and saved meaning briefs, but need the local app for new model-backed analysis. Text is sent for analysis only when you click Analyze.</p></div><div class="help-section"><h3>Save and recover</h3><p>Save TXT retains [PMID] for EndNote. Workspace provides ZIP export, cited NBIB export, checkpoints, and portable JSON backups. Your original disk files are not overwritten.</p></div><p><kbd>Ctrl / ⌘ S</kbd> Save TXT · <kbd>Ctrl / ⌘ O</kbd> Open · <kbd>Ctrl / ⌘ Shift F</kbd> Find / replace</p>',btn('Done','close-modal'),true);}
+
+  document.addEventListener('click',async event=>{const el=event.target.closest('[data-action]');if(!el||el.disabled)return;event.preventDefault();const action=el.dataset.action,d=doc();try{switch(action){
+    case 'home':render();break;
+    case 'open':$('txt-input').click();break;
+    case 'new':newFile();break;
+    case 'create-file':{const created=C.parseDocument($('new-text').value,$('new-name').value.trim()||'Untitled.txt');created.lastExportText=null;addDocument(created);closeModal();persist();render();$('document-editor').focus();break;}
+    case 'close-modal':closeModal();break;
+    case 'save':saveTxt();break;
+    case 'select-file':state.activeId=el.dataset.id;search='';$('outline-search').value='';dismissed.clear();analysisError='';render();saveSoon();break;
+    case 'close-file':{const closing=state.docs.find(x=>x.id===el.dataset.id);modal('Close '+closing.name+'?','<p>This removes the file, its notes, and meaning briefs from this browser workspace. Download a backup if you want to keep them.'+(dirty(closing)?' This draft has changes since its last export.':'')+'</p>',btn('Cancel','close-modal')+btn('Back up workspace','backup')+'<button class="button primary" data-action="confirm-close" data-id="'+h(closing.id)+'">Close file</button>');break;}
+    case 'confirm-close':state.docs=state.docs.filter(x=>x.id!==el.dataset.id);if(!doc())state.activeId=state.docs[0]?.id;closeModal();persist();render();break;
+    case 'jump':focusDraft(Number(el.dataset.start),Number(el.dataset.end));break;
+    case 'analyze':await analyze();break;
+    case 'references':case 'library':references();break;
+    case 'nbib-files':$('nbib-input').click();break;
+    case 'nbib-folder':$('nbib-folder').click();break;
+    case 'insert-pmid':if(!state.library.some(r=>r.pmid===el.dataset.pmid))throw new Error('This PMID is absent from the imported library.');insertReference('['+el.dataset.pmid+']');break;
+    case 'insert-manual':insertReference($('manual-citation').value.trim());break;
+    case 'audit':citationAudit();break;
+    case 'undo':undo();break;
+    case 'redo':undo(true);break;
+    case 'font-up':state.fontSize=Math.min(28,state.fontSize+1);document.documentElement.style.setProperty('--reading-size',state.fontSize+'px');saveSoon();break;
+    case 'font-down':state.fontSize=Math.max(18,state.fontSize-1);document.documentElement.style.setProperty('--reading-size',state.fontSize+'px');saveSoon();break;
+    case 'focus':document.body.classList.toggle('focus-mode');break;
+    case 'toggle-diff':diffOpen=!diffOpen;$('diff-panel').hidden=!diffOpen;if(diffOpen)$('diff-content').innerHTML=diffHtml(d);el.textContent=(diffOpen?'Hide':'Show')+' changes';break;
+    case 'apply-issue':{const issue=currentIssues[Number(el.dataset.index)],text=screen(d);if(!issue||text.slice(issue.start,issue.end)!==issue.before)break;const changed=text.slice(0,issue.start)+issue.replacement+text.slice(issue.end);if(!setDraft(changed,true))throw new Error('This suggestion would alter a citation.');$('document-editor').value=changed;focusDraft(issue.start,issue.start+issue.replacement.length);updateStatus();break;}
+    case 'dismiss-issue':{const issue=currentIssues[Number(el.dataset.index)];dismissed.add(d.id+'|'+issue.start+'|'+issue.title+'|'+screen(d));renderChecks();break;}
+    case 'workspace':workspaceDialog();break;
+    case 'backup':backup();break;
+    case 'restore-backup':$('backup-input').click();break;
+    case 'confirm-backup':if(pendingBackup){C.validateWorkspace(pendingBackup);state={...state,...pendingBackup};state.docs.forEach(C.enableContinuous);state.activeId=state.docs.some(x=>x.id===state.activeId)?state.activeId:state.docs[0]?.id;state.fontSize=Math.min(28,Math.max(18,Number(state.fontSize)||21));history.clear();positions.clear();unreadable=null;pendingBackup=null;closeModal();persist();render();toast('Workspace restored, including full drafts and meaning briefs.');}break;
+    case 'export-all':exportAll();break;
+    case 'export-nbib':exportNbib();break;
+    case 'combine':if(state.docs.length&&audit(state.docs))download('Combined-manuscript.txt',state.docs.map(x=>C.exportText(x).trimEnd()).join('\n\n')+'\n');break;
+    case 'find':findDialog();break;
+    case 'apply-replace':{const find=$('find-text').value,replacement=$('replace-text').value;if(!find)throw new Error('Enter text to find.');const result=C.replaceProse(screen(d),find,replacement,$('find-case').checked);if(!C.updateContinuous({...d,continuous:clone(continuous(d))},storage(d,result.text)))throw new Error('A replacement cannot introduce or change protected references.');checkpoint('Before Find / replace');setDraft(result.text,true);closeModal();render();toast(result.count+' prose matches replaced. Citations were excluded.');break;}
+    case 'checkpoints':checkpointDialog();break;
+    case 'save-checkpoint':checkpoint($('checkpoint-name').value.trim()||new Date().toLocaleString());checkpointDialog();toast('Checkpoint saved.');break;
+    case 'restore-checkpoint':{const cp=d.checkpoints.find(x=>x.id===el.dataset.id);if(!cp)break;remember(true);restore(d,cp.snapshot);closeModal();saveSoon();render();toast('Checkpoint restored. Undo is available.');break;}
+    case 'settings':settingsDialog();break;
+    case 'save-settings':state.fontSize=Number($('font-setting').value);state.encoding=$('encoding-setting').value;closeModal();saveSoon();render();break;
+    case 'file-settings':fileSettings();break;
+    case 'save-file-settings':{const name=C.safeName($('file-name').value.trim()||'Untitled.txt');if(state.docs.some(x=>x.id!==d.id&&x.name.toLowerCase()===name.toLowerCase()))throw new Error('This file name is already open.');d.name=name;d.target=Math.min(1000000,Math.max(0,Number($('file-target').value)||0));closeModal();saveSoon();render();break;}
+    case 'move-up':case 'move-down':{const i=state.docs.indexOf(d),j=i+(action==='move-up'?-1:1);if(j>=0&&j<state.docs.length){[state.docs[i],state.docs[j]]=[state.docs[j],state.docs[i]];renderFiles();saveSoon();}break;}
+    case 'recovery':if(unreadable!==null)download('Workspace-recovery.json',unreadable,'application/json');break;
+    case 'resume-autosave':unreadable=null;closeModal();persist();break;
+    case 'help':help();break;
+  }}catch(e){error(e.message);}});
+
+  document.addEventListener('input',event=>{const el=event.target,d=doc();if(el.id==='document-editor'&&d){const position=el.selectionStart,scroll=el.scrollTop;if(!setDraft(el.value)){el.value=screen(d);el.setSelectionRange(Math.max(0,position-1),Math.max(0,position-1));el.scrollTop=scroll;$('editor-alert').textContent='Citation text is protected. Your last valid draft was kept. Add references through Citation.';$('editor-alert').classList.add('visible');}else{$('editor-alert').classList.remove('visible');positions.set(d.id,{start:el.selectionStart,end:el.selectionEnd,seen:true});clearTimeout(checkTimer);checkTimer=setTimeout(updateStatus,250);}}else if(el.id==='meaning-notes'&&d){continuous(d).note=el.value;saveSoon();}else if(el.id==='outline-search'){search=el.value;renderOutline();}else if(el.id==='reference-search')renderReferenceResults();else if(['find-text','replace-text','find-case'].includes(el.id)&&d){const result=C.replaceProse(screen(d),$('find-text').value,$('replace-text').value,$('find-case').checked);$('find-preview').textContent=result.count+' prose matches; all bracketed references are excluded.';}});
+  for(const name of ['pointerup','keyup','select'])document.addEventListener(name,event=>{if(event.target.id==='document-editor'&&doc()){positions.set(doc().id,{start:event.target.selectionStart,end:event.target.selectionEnd,seen:true});updateScopeLabel();}});
+  document.addEventListener('change',event=>{if(event.target.id==='word-target'&&doc()){doc().target=Math.min(1000000,Math.max(0,Number(event.target.value)||0));saveSoon();$('document-stats').innerHTML=stats();}});
+  $('txt-input').addEventListener('change',async event=>{await openTxt(event.target.files);event.target.value='';});
+  $('nbib-input').addEventListener('change',async event=>{await openNbib(event.target.files);event.target.value='';});
+  $('nbib-folder').addEventListener('change',async event=>{await openNbib(event.target.files);event.target.value='';});
+  $('backup-input').addEventListener('change',async event=>{if(event.target.files[0])await openBackup(event.target.files[0]);event.target.value='';});
+  let dragDepth=0;document.addEventListener('dragenter',event=>{if([...(event.dataTransfer?.types||[])].includes('Files')){event.preventDefault();dragDepth++;$('drop-overlay').hidden=false;}});document.addEventListener('dragover',event=>{if([...(event.dataTransfer?.types||[])].includes('Files'))event.preventDefault();});document.addEventListener('dragleave',()=>{dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)$('drop-overlay').hidden=true;});
+  document.addEventListener('drop',async event=>{if(!event.dataTransfer?.files.length)return;event.preventDefault();dragDepth=0;$('drop-overlay').hidden=true;const files=[...event.dataTransfer.files];await openTxt(files);if(files.some(f=>/\.nbib$/i.test(f.name)))await openNbib(files);const json=files.find(f=>/\.json$/i.test(f.name));if(json)await openBackup(json);});
+  document.addEventListener('keydown',event=>{if($('modal').open)return;const command=event.ctrlKey||event.metaKey;if(command&&event.key.toLowerCase()==='s'){event.preventDefault();saveTxt();}if(command&&event.key.toLowerCase()==='o'){event.preventDefault();$('txt-input').click();}if(command&&event.shiftKey&&event.key.toLowerCase()==='f'){event.preventDefault();findDialog();}});
+  window.addEventListener('pagehide',persist);
+  let saved=null;try{saved=localStorage.getItem(KEY);if(saved){const loaded=C.validateWorkspace(JSON.parse(saved));state={...state,...loaded};state.docs.forEach(C.enableContinuous);state.activeId=state.docs.some(x=>x.id===state.activeId)?state.activeId:state.docs[0]?.id;state.fontSize=Math.min(28,Math.max(18,Number(state.fontSize)||21));}}catch(e){unreadable=saved;toast('Previous autosave was kept for recovery: '+e.message,true);}
+  render();
+  if(['127.0.0.1','localhost'].includes(location.hostname)&&location.port==='8766')fetch('/api/status').then(r=>r.ok?r.json():null).then(value=>{localAnalyzer=!!value?.meaning;if(doc()&&$('meaning-panel'))$('meaning-panel').innerHTML=renderMeaning();}).catch(()=>{});
+})();
+</script>
+</body>
+</html>
