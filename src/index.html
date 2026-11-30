@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A compact pure-black manuscript editor with protected PMID citations, local checks, and NBIB references.">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>manuscriptvv</title>
   <style>/*__STYLES__*/</style>
 </head>
@@ -29,15 +29,19 @@
   </defs></svg>
   <header class="matrix-header">
     <a class="brand" href="#" data-action="home" aria-label="manuscriptvv home">&gt; MANUSCRIPTVV<span class="brand-cursor">_</span></a>
+    <span class="header-caption">WRITE · [PMID] LOCK</span>
+  </header>
+  <nav class="file-bar" aria-label="Open manuscript files">
     <nav class="header-tools" aria-label="File controls">
       <button class="button primary" data-action="open" title="Open TXT files · Ctrl+O">Open</button>
       <button class="button" data-action="new">New</button>
       <button class="button" data-action="save" id="save-button" title="Save TXT · Ctrl+S" disabled>Save</button>
       <button class="button" data-action="references" aria-label="Reference library">Refs <span id="library-count" class="tiny-count">0</span></button>
+      <button class="button" data-action="journal">Journal</button>
       <button class="button" data-action="workspace" aria-label="Workspace menu">Tools</button>
     </nav>
-  </header>
-  <nav class="file-bar" aria-label="Open manuscript files"><div id="file-list" class="file-list"></div><span class="file-count"><span id="file-count">0</span> files</span></nav>
+    <span class="file-count"><span id="file-count">0</span> FILES</span><div id="file-list" class="file-list"></div>
+  </nav>
   <main id="workspace-main" tabindex="-1"></main>
   <footer class="status-bar"><span id="cursor-status">Ln 1  Col 1</span><span class="status-spacer"></span><span id="save-status">LOCAL</span><span class="offline-status">OFFLINE · PMID LOCK</span></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -46,8 +50,10 @@
   <input id="nbib-input" type="file" accept=".nbib" multiple hidden>
   <input id="nbib-folder" type="file" webkitdirectory multiple hidden>
   <input id="backup-input" type="file" accept=".json,application/json" hidden>
+  <input id="journal-input" type="file" accept=".json,application/json" hidden>
   <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
   <script>/*__CORE__*/</script>
+  <script>/*__JOURNAL__*/</script>
   <script>/*__APP__*/</script>
 </body>
 </html>

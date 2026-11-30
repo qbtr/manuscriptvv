@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = path.dirname(fileURLToPath(import.meta.url));
 // Use literal replacement callbacks so dollar signs in application code stay intact.
 let html = await readFile(path.join(root, 'src', 'index.html'), 'utf8');
-for (const [marker, file] of [['/*__STYLES__*/','matrix.css'],['/*__CORE__*/','core.js'],['/*__APP__*/','app-v2.js']]) {
+for (const [marker, file] of [['/*__STYLES__*/','matrix.css'],['/*__CORE__*/','core.js'],['/*__JOURNAL__*/','journal-core.js'],['/*__APP__*/','app-v2.js']]) {
   const source = await readFile(path.join(root, 'src', file), 'utf8');
   if (/<\/script/i.test(source)) throw new Error('A source file contains a premature script closing tag.');
   html = html.replace(marker, () => source);

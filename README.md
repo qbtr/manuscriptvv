@@ -1,52 +1,53 @@
 # manuscriptvv
 
-A compact, pure-black manuscript editor with a monospace matrix layout and protected PMID citations.
+A compact manuscript editor with white text on pure black, a left file sidebar, continuous drafting, and exact bracketed PMID protection.
 
 ## Open the editor
 
-Open **`index.html`** in a modern browser. All editing, reference management, notes, local checks, and exports work offline. The same self-contained file is available at `dist/index.html`.
+Double-click **Start Manuscript Studio.cmd** on Windows, or run `npm start` with Node.js installed. The editor opens at **http://127.0.0.1:8766/**. There are no third-party npm dependencies.
 
-For an optional local static server, install Node.js and run:
+You can also open **index.html** directly. Editing, NBIB references, local checks, saved journal profiles, and exports work offline in the self-contained HTML file. New online journal surveys require the local server, internet access, and an installed, signed-in Codex CLI. The hosted static copy supports importing and reviewing saved surveys; use the local editor for automatic lookup.
 
-```sh
-npm start
-```
+## Writing workflow
 
-On Windows, you can also double-click **`Start Manuscript Studio.cmd`**. The editor opens at `http://127.0.0.1:8766/`. No Codex login, model connection, or third-party npm dependencies are required.
+1. Open multiple TXT sections or create a new file. Files and primary controls stay on the left; the draft fills the remaining height.
+2. Import NBIB files or a reference folder through **Refs**. Search records and insert the exact `[PMID]` from the imported record.
+3. Write continuously in the draft. Toggle **Source** for the original alongside it. The main editor has no analysis panel.
+4. Change **Goal** directly above the draft. Goals are saved per file; clear the field to remove one. Counts exclude bracketed citations.
+5. Use **Tools** for conservative local spacing/grammar suggestions, notes, original-to-draft changes, citation audits, checkpoints, and exports.
+6. Save TXT with bracketed PMIDs intact for EndNote. Export all sections as ZIP, combine them in sidebar order, export cited original NBIB records, or download a complete workspace backup.
 
-## Manuscript workflow
+## Journal instructions by name
 
-1. Open multiple TXT sections or create a new file and paste source text.
-2. Import NBIB files or a folder, search references, and insert exact `[PMID]` tokens from records.
-3. Edit immediately in the full-height continuous draft. The document starts at the top of the workspace; the page does not scroll to reach the editor.
-4. Toggle **Source** for a side-by-side original, or open **Tools** for notes, changes, checks, and citation auditing. These panels stay out of the default writing area.
-5. Review conservative local spacing/grammar suggestions, scientific-token changes, and the original text. Use Undo / Redo and named checkpoints as needed.
-6. Save TXT with `[PMID]` intact for EndNote. Export all sections as ZIP, combine sections, export cited NBIB records, and download portable workspace JSON backups.
+Open **Journal**, enter a journal name, and press **Survey**. Article type is optional; supplying it narrows the search. The local service uses the existing Codex login and live web search to find official journal/publisher author instructions.
 
-## Citations and data
+The report covers word/item limits, citation rules, sections, abstract structure, formatting, declarations, and submission requirements. Rules link to their source and identify the applicable article type. Unknown limits remain unknown, and explicitly unlimited requirements remain separate. Ambiguous journal names produce candidates when available. A source URL must appear in actual web results before the service accepts the report. Extraction still needs the author's review; blocked or incomplete instructions are reported rather than filled from memory.
 
-All square-bracket groups are protected conservatively, including PMIDs, grouped numeric references, and existing EndNote fields. Normal typing, pasting, and Find / replace cannot change their exact text, count, or order. Explicit insertion is required for new references. The author controls surrounding wording and reviews whether each citation still supports the revised claim.
+Choose an article type to filter its rules. Check boxes record your own review. **Set file goal** explicitly applies a numeric word limit to the current file; check that the file contains the limit's stated scope (abstract, main text, total manuscript, or title). Character limits are displayed as character limits and never become word goals. Surveys do not change prose or convert PMIDs.
 
-Original disk files are not overwritten. Drafts, originals, notes, checkpoints, and imported references are saved in the current browser. Autosave is device/origin specific; export a workspace backup when moving browsers or devices. Existing version 1 and version 2 workspaces are supported without changing manuscript text. Historical saved brief data remains in backups for compatibility, but no analysis controls or service remain.
+Surveys and checklists are saved in the browser and included in workspace backups. Export/import individual journal profiles to use them in the offline or hosted editor. The report shows its retrieval date; run a fresh survey when preparing a submission.
 
-The automatic analyzing function has been removed from the interface and the local server. The HTML blocks outgoing application connections. Local grammar rules and browser spellcheck remain conservative aids; scientific-token prompts do not validate claims.
+Only `journalName` and `articleType` are accepted by the research endpoint. Draft text, filenames, NBIB records, and citation inventories are never attached to a lookup. The research process has web search enabled and shell, filesystem tools, apps, plugins, browser control, and other agents disabled. It runs outside the manuscript workspace and does not persist research sessions. Survey requests use your Codex account and its applicable usage limits.
+
+## Citations and local data
+
+All square-bracket groups are protected conservatively, including PMIDs, grouped references, and existing EndNote fields. Typing, pasting, and Find / replace cannot change their exact text, count, or order. Add new references explicitly through **Refs**. Review whether the surrounding wording still supports each citation.
+
+Original disk files are not overwritten. Drafts, originals, notes, checkpoints, references, goals, and journal profiles are stored in the current browser. Autosave belongs to that device and origin; download a workspace backup when moving between browsers or devices. Version 1/2 workspaces remain supported without changing manuscript text. Historical saved brief data is retained for backup compatibility; manuscript analysis controls and endpoints remain removed.
 
 ## Development
 
 ```sh
-npm test
 npm run build
+npm test
 npm start
 ```
 
-The build produces matching standalone files at `index.html` and `dist/index.html`. Tests include citation preservation, backup compatibility, and verification that the static server has no analysis endpoints. To run only the server checks:
+The build produces matching standalone files at **index.html** and **dist/index.html**. Tests cover citation preservation, workspace compatibility, journal validation, source URL provenance, article-type separation, and the local service's name-only request contract.
 
-```sh
-node --test tests/server.test.mjs
-```
+- `src/`: interface, stylesheet, citation operations, and shared journal-profile validation.
+- `serve.mjs`: loopback editor server and asynchronous journal jobs.
+- `journal-survey.mjs` / `journal-schema.json`: restricted live research and structured output.
+- `tests/`: synthetic functional tests, requiring no live research or login.
 
-- `src/`: compact interface, pure-black matrix stylesheet, and citation-safe text operations.
-- `serve.mjs`: optional static file server.
-- `tests/`: functional tests using synthetic text.
-
-Manuscript TXT files, NBIB libraries, workspace backups, credentials, and private hosting configuration are excluded from this repository.
+Manuscripts, NBIB libraries, workspace backups, credentials, and private hosting configuration are excluded from this repository.

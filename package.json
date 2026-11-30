@@ -1,10 +1,10 @@
 {
   "name": "manuscriptvv",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/core.test.mjs tests/server.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/server.test.mjs tests/journal.test.mjs",
     "preview": "node serve.mjs",
     "start": "node serve.mjs --open"
   }

@@ -1,0 +1,180 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "found",
+        "ambiguous",
+        "not_found"
+      ]
+    },
+    "journalName": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "officialUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instructionsUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "articleTypes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "articleType": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "word_limit",
+              "citations",
+              "sections",
+              "abstract",
+              "figures_tables",
+              "formatting",
+              "declarations",
+              "submission"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "main_text",
+              "abstract",
+              "total",
+              "references",
+              "figures",
+              "tables",
+              "title",
+              "keywords",
+              "other"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "stated",
+              "unlimited",
+              "not_found"
+            ]
+          },
+          "maximum": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "words",
+              "characters",
+              "references",
+              "items",
+              "none"
+            ]
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "articleType",
+          "category",
+          "scope",
+          "label",
+          "detail",
+          "status",
+          "maximum",
+          "unit",
+          "sourceUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "status",
+    "journalName",
+    "publisher",
+    "officialUrl",
+    "instructionsUrl",
+    "articleTypes",
+    "requirements",
+    "sources",
+    "warnings",
+    "candidates"
+  ],
+  "additionalProperties": false
+}
