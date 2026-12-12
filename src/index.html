@@ -41,7 +41,12 @@
       <button class="button" data-action="workspace" aria-label="Workspace menu">Tools</button>
       <button class="button appearance-button" data-action="appearance">Aa Appearance</button>
       <button class="button workspace-save" data-action="backup" aria-label="Save workspace backup">Save workspace</button>
+      <button class="button cycle-toggle" id="cycle-toggle" data-action="toggle-cycle" aria-pressed="false" title="Browse stacked TXT files with Left and Right. Esc leaves editing; Alt+Left/Right also flips while editing.">Cycle mode</button>
     </nav>
+    <div id="cycle-navigation" class="cycle-navigation" hidden>
+      <div class="cycle-buttons"><button class="button" id="cycle-previous" data-action="cycle-previous" aria-label="Previous TXT">Prev</button><span id="cycle-counter" aria-live="polite" aria-atomic="true"></span><button class="button" id="cycle-next" data-action="cycle-next" aria-label="Next TXT">Next</button></div>
+      <span id="cycle-help">Left / Right to flip<br>Esc to browse</span>
+    </div>
     <span class="file-count"><span id="file-count">0</span> FILES</span><div id="file-list" class="file-list"></div>
   </nav>
   <main id="workspace-main" tabindex="-1"></main>
