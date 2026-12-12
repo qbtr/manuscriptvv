@@ -15,6 +15,11 @@ test('editor serves white-on-black UI with no manuscript analysis service',async
   assert(html.includes('id="word-target"'));
   assert(!html.includes('Analyze meaning'));
   assert(!html.includes("fetch('/api/meaning"));
+  assert(!html.includes('localStorage.setItem'));
+  assert(!html.includes('sessionStorage.setItem'));
+  assert(!html.includes("addEventListener('pagehide'"));
+  assert(html.includes('MEMORY ONLY'));
+  assert(html.includes('Save workspace backup'));
   assert.equal((await fetch(base+'/api/status')).status,404);
   assert.equal((await fetch(base+'/api/meaning',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,404);
 });
@@ -31,6 +36,7 @@ test('journal jobs accept only public names and return source-backed profiles',a
   const response=await post({journalName:'Synthetic Journal',articleType:'Research'});assert.equal(response.status,202);const job=await response.json();assert.deepEqual(received,{journalName:'Synthetic Journal',articleType:'Research'});
   assert.equal((await post({journalName:'Another Journal'})).status,409);
   assert.equal((await (await fetch(base+'/api/journal/survey/'+job.id)).json()).status,'running');
+  const resumed=await (await fetch(base+'/api/journal/status')).json();assert.equal(resumed.recentJob.id,job.id);assert.deepEqual(resumed.recentJob.query,received);
   finish(fixture());await new Promise(resolve=>setImmediate(resolve));
   const result=await (await fetch(base+'/api/journal/survey/'+job.id)).json();assert.equal(result.status,'complete');assert.equal(result.profile.requirements[0].maximum,300);
 });

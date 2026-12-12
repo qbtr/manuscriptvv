@@ -162,6 +162,14 @@
         ],
         "additionalProperties": false
       }
+    },
+    "coverage": {
+      "type": "string",
+      "enum": [
+        "full",
+        "partial",
+        "unavailable"
+      ]
     }
   },
   "required": [
@@ -174,7 +182,8 @@
     "requirements",
     "sources",
     "warnings",
-    "candidates"
+    "candidates",
+    "coverage"
   ],
   "additionalProperties": false
 }

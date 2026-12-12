@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/journal-core.js';
 import '../src/core.js';
-import {validateQuery,surveyPrompt,confirmSources} from '../journal-survey.mjs';
+import {validateQuery,surveyPrompt,confirmSources,finalizeSurvey} from '../journal-survey.mjs';
 const J=globalThis.MSTJournal,C=globalThis.MSTCore;
 import {fixture} from './journal-fixture.mjs';
 test('journal requests allow names only and never document payloads',()=>{
@@ -22,6 +22,19 @@ test('article-specific rules stay separate and character limits do not become wo
   const p=fixture();assert.deepEqual(J.forArticle(p,'Research').map(r=>r.maximum),[300,null]);assert.deepEqual(J.forArticle(p,'Review').map(r=>r.maximum),[200,null]);
   p.requirements[0].unit='characters';assert.equal(J.wordGoal(p.requirements[0]),null);
   p.status='ambiguous';assert.throws(()=>J.validateProfile(p),/identity/);
+});
+test('unknown limits can cite the official page checked without becoming known limits',()=>{
+  const p=fixture();p.requirements[2].sourceUrl=p.instructionsUrl+'#references';
+  const r=J.validateProfile(p).requirements[2];assert.equal(r.status,'not_found');assert.equal(r.maximum,null);assert.equal(J.wordGoal(r),null);
+  p.requirements[0].sourceUrl=p.instructionsUrl+'#abstract';assert.doesNotThrow(()=>J.validateProfile(p));
+});
+test('an unavailable author guide produces an explicit unavailable report',()=>{
+  const raw=fixture();raw.instructionsUrl=null;raw.coverage='partial';
+  const p=finalizeSurvey(raw,{journalName:'Synthetic Journal',articleType:''});assert.equal(p.status,'not_found');assert.equal(p.coverage,'unavailable');assert.deepEqual(p.requirements,[]);assert(p.warnings.some(x=>x.includes('No writing limits')));
+});
+test('an unconfirmed optional source cannot discard supported rules or invent a limit',()=>{
+  const p=fixture(),url='https://journals.publisher.org/unconfirmed';p.sources.push({title:'Other guide',url});p.requirements[1].sourceUrl=url;
+  const result=confirmSources(p,[p.instructionsUrl]);assert.equal(result.coverage,'partial');assert.equal(result.requirements[0].maximum,300);assert.equal(result.requirements[1].status,'not_found');assert.equal(result.requirements[1].maximum,null);assert.equal(result.requirements[1].sourceUrl,null);
 });
 test('research cannot return source URLs absent from actual web results',()=>{
   const p=fixture();assert.throws(()=>confirmSources(p,[]),/No public/);assert.throws(()=>confirmSources(p,['https://elsewhere.org/']),/absent/);
