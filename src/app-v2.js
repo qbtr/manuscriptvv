@@ -6,10 +6,10 @@
   const btn=(text,action,extra='')=>'<button type="button" class="button '+extra+'" data-action="'+action+'">'+text+'</button>';
   const clone=value=>JSON.parse(JSON.stringify(value));
   const rich=text=>{let out='',end=0;for(const s of C.citationSpans(text)){out+=h(text.slice(end,s.start))+'<span class="citation-chip">'+h(s.text)+'</span>';end=s.end;}return out+h(text.slice(end));};
-  let state={docs:[],library:[],journalProfiles:[],journalChecks:{},appearance:A.normalize(),journalQuery:{journalName:'',articleType:''},activeJournal:null,activeId:null,fontSize:16,encoding:'auto',uiVersion:6,sourceVisible:false,cycleMode:false},timer,toastTimer,checkTimer,history=new Map(),lastHistory=0;
+  let state={docs:[],library:[],journalProfiles:[],journalChecks:{},appearance:A.normalize(),journalQuery:{journalName:'',articleType:''},activeJournal:null,activeId:null,fontSize:16,encoding:'auto',uiVersion:7,sourceVisible:false,cycleMode:false},timer,toastTimer,checkTimer,history=new Map(),lastHistory=0;
   let journalJob=null,journalAvailable=null,journalArticle='',journalMessage='';
   let positions=new Map(),pendingBackup=null,referencePosition=null,unreadable=null;
-  let currentIssues=[],dismissed=new Set(),legacyBrowserCopy=null,sessionRevision=0,backupRevision=0;
+  let currentIssues=[],dismissed=new Set(),legacyBrowserCopy=null,sessionRevision=0,backupRevision=0,cycleBoardScroll=0;
   const doc=()=>state.docs.find(d=>d.id===state.activeId);
   const continuous=d=>C.enableContinuous(d);
   const screen=d=>C.exportText(d).replace(/\r\n|\r/g,'\n');
@@ -53,31 +53,44 @@
     $('cycle-navigation').hidden=!state.cycleMode;
     $('cycle-previous').disabled=$('cycle-next').disabled=state.docs.length<2;
     $('cycle-counter').textContent=(state.docs.findIndex(x=>x.id===state.activeId)+1)+' / '+state.docs.length;
-    $('cycle-help').innerHTML=state.docs.length<2?'Open more TXT to cycle':'Left / Right to flip<br>Esc to browse';
+    $('cycle-help').innerHTML=state.docs.length<2?'Open more TXT for cards':'Left / Right to select<br>Enter to edit · Esc to browse';
     $('cycle-counter').setAttribute('aria-label','Document '+(state.docs.findIndex(x=>x.id===state.activeId)+1)+' of '+state.docs.length);
   }
   function captureEditorView(){
     const d=doc(),e=$('document-editor'),source=$('original-editor');if(!d||!e)return;
+    if($('cycle-stage'))cycleBoardScroll=$('cycle-stage').scrollTop;
     positions.set(d.id,{...positions.get(d.id),start:e.selectionStart,end:e.selectionEnd,scrollTop:e.scrollTop,sourceScroll:source?.scrollTop||0,seen:true});
   }
   function restoreEditorView(){
+    if($('cycle-stage'))$('cycle-stage').scrollTop=cycleBoardScroll;
+    document.querySelectorAll('.cycle-card-preview-button').forEach(card=>{card.scrollTop=positions.get(card.dataset.id)?.scrollTop||0;});
     const d=doc(),e=$('document-editor'),p=positions.get(d?.id);if(!e||!p)return;
     e.setSelectionRange(Math.min(p.start||0,e.value.length),Math.min(p.end||0,e.value.length));e.scrollTop=p.scrollTop||0;if($('original-editor'))$('original-editor').scrollTop=p.sourceScroll||0;
   }
   function selectDocument(id,browse=state.cycleMode){
     if(!state.docs.some(x=>x.id===id))return;clearTimeout(checkTimer);captureEditorView();state.activeId=id;dismissed.clear();lastHistory=0;render();markChanged();
-    if(browse)$('cycle-stage')?.focus({preventScroll:true});
+    if(browse){$('cycle-stage')?.focus({preventScroll:true});document.querySelector('.cycle-card.is-active')?.scrollIntoView({block:'nearest',inline:'nearest'});}
   }
   function flipDocument(direction){
     if(state.docs.length<2)return;
     const current=state.docs.findIndex(x=>x.id===state.activeId),next=(current+direction+state.docs.length)%state.docs.length;
     selectDocument(state.docs[next].id,true);
   }
+  function cardColumns(){return Math.max(1,Math.min(4,state.docs.length,Math.floor(($('workspace-main').clientWidth-28)/180)));}
+  function editCycleCard(id,expand=false){
+    if(!state.docs.some(d=>d.id===id))return;if(expand)state.cycleMode=false;
+    selectDocument(id,false);$('document-editor')?.focus({preventScroll:true});restoreEditorView();
+  }
   function stackEditor(editor){
     if(!state.cycleMode)return editor;
-    const index=state.docs.findIndex(d=>d.id===state.activeId),count=Math.min(2,state.docs.length-1);
-    const peeks=Array.from({length:count},(_,i)=>count-i).map(distance=>{const other=state.docs[(index+distance)%state.docs.length],text=C.exportText(other);return '<div class="cycle-peek" style="--peek-order:'+(count-distance)+';--peek-z:'+(count-distance)+'"><button class="cycle-peek-title" data-action="select-file" data-id="'+h(other.id)+'" aria-label="Browse '+h(other.name)+'" title="'+h(other.name)+'">'+h(other.name)+'</button><span class="cycle-peek-preview" aria-hidden="true">'+h(text.slice(0,360))+'</span></div>';}).join('');
-    return '<section id="cycle-stage" class="cycle-stage" style="--peeks:'+count+'" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Loaded TXT stack" aria-describedby="cycle-help" aria-keyshortcuts="ArrowLeft ArrowRight Alt+ArrowLeft Alt+ArrowRight">'+peeks+editor.replace('class="editor-grid ','class="editor-grid cycle-front ')+'</section>';
+    const columns=cardColumns(),rows=Math.ceil(state.docs.length/columns);
+    const cards=state.docs.map((d,index)=>{
+      const active=d.id===state.activeId,text=C.exportText(d);
+      const header='<header class="cycle-card-header"><button class="cycle-card-select" data-action="select-file" data-id="'+h(d.id)+'" aria-pressed="'+active+'" aria-label="Select '+h(d.name)+'" title="'+h(d.name)+'">'+h(d.name)+'</button><span class="cycle-card-words">'+C.wordCount(text)+'w</span><button class="button cycle-card-expand" data-action="expand-cycle-card" data-id="'+h(d.id)+'" aria-label="Expand '+h(d.name)+'">Expand</button></header>';
+      const content=active?editor.replace('class="editor-grid ','class="editor-grid cycle-front '):'<button class="cycle-card-preview-button" data-action="edit-cycle-card" data-id="'+h(d.id)+'" aria-label="Edit '+h(d.name)+'" title="Click to edit this card"><pre class="cycle-card-preview">'+h(text)+'</pre></button>';
+      return '<article class="cycle-card '+(active?'is-active':'')+'" data-card-id="'+h(d.id)+'" style="--card-order:'+(state.docs.length-index)+'">'+header+content+'</article>';
+    }).join('');
+    return '<section id="cycle-stage" class="cycle-stage" data-columns="'+columns+'" style="--card-columns:'+columns+';--card-rows:'+rows+'" tabindex="0" role="region" aria-label="Loaded TXT cards" aria-describedby="cycle-help" aria-keyshortcuts="ArrowLeft ArrowRight Enter Alt+ArrowLeft Alt+ArrowRight">'+cards+'</section>';
   }
   function goalStatus(){const d=doc(),n=C.wordCount(C.exportText(d));return d.target?(n>d.target?(n-d.target)+' over':(d.target-n)+' left'):'';}
   function stats(){const d=doc();if(!d)return '';const n=C.wordCount(C.exportText(d));return '<span title="Words, excluding citations">'+n+'w</span><label class="goal-field">Goal <input id="word-target" aria-label="Word count goal" type="number" min="0" max="1000000" step="1" placeholder="None" value="'+(d.target||'')+'" title="Editable per-file word goal. Clear to remove."></label><span id="goal-status" class="goal-status">'+goalStatus()+'</span><span class="lock-status" title="Protected bracket groups">'+C.citations(C.exportText(d)).length+' refs</span>';}
@@ -94,11 +107,11 @@
     state.journalProfiles=(Array.isArray(value.journalProfiles)?value.journalProfiles:[]).slice(-12).flatMap(p=>{try{return [J.validateProfile(p)];}catch{return [];}});
     state.journalChecks=value.journalChecks&&typeof value.journalChecks==='object'&&!Array.isArray(value.journalChecks)?Object.fromEntries(Object.entries(value.journalChecks).filter(([k,v])=>k.length<250&&typeof v==='boolean').slice(-1500)):{};
     state.activeJournal=state.journalProfiles.some(p=>profileKey(p)===value.activeJournal)?value.activeJournal:state.journalProfiles.length?profileKey(state.journalProfiles.at(-1)):null;
-    state.uiVersion=6;
+    state.uiVersion=7;
   }
   function render(){
-    ensureDocument();applyAppearance();renderFiles();const d=doc();
-    $('workspace-main').innerHTML='<div class="document-toolbar"><h1 title="'+h(d.name)+'">'+h(d.name)+'</h1><div id="document-stats" class="document-statline">'+stats()+'</div><div class="editor-tools">'+btn('Undo','undo')+btn('Redo','redo')+btn('Find','find')+btn(state.sourceVisible?'Source ON':'Source','toggle-source')+btn('Checks','checks')+'<button class="button type-tool" data-action="font-down" aria-label="Smaller text">A−</button><button class="button type-tool" data-action="font-up" aria-label="Larger text">A+</button></div></div>'+stackEditor('<section class="editor-grid '+(state.sourceVisible?'split':'')+'"><section class="editor-pane source-pane" '+(state.sourceVisible?'':'hidden')+'><div class="pane-label">ORIGINAL <span>READ ONLY</span></div><textarea id="original-editor" readonly aria-label="Original source text">'+h(d.originalText)+'</textarea></section><section class="editor-pane draft-pane"><div class="pane-label">DRAFT <span>PMID LOCKED</span></div><label class="sr-only" for="document-editor">Full manuscript draft</label><textarea id="document-editor" spellcheck="true" lang="en" placeholder="Type or paste your manuscript here…">'+h(screen(d))+'</textarea></section></section>')+'<div id="editor-alert" class="editor-alert" role="status"></div>';
+    ensureDocument();applyAppearance();renderFiles();const d=doc(),showSource=state.sourceVisible&&!state.cycleMode;
+    $('workspace-main').innerHTML='<div class="document-toolbar"><h1 title="'+h(d.name)+'">'+h(d.name)+'</h1><div id="document-stats" class="document-statline">'+stats()+'</div><div class="editor-tools">'+btn('Undo','undo')+btn('Redo','redo')+btn('Find','find')+btn(showSource?'Source ON':'Source','toggle-source')+btn('Checks','checks')+'<button class="button type-tool" data-action="font-down" aria-label="Smaller text">A−</button><button class="button type-tool" data-action="font-up" aria-label="Larger text">A+</button></div></div>'+stackEditor('<section class="editor-grid '+(showSource?'split':'')+'"><section class="editor-pane source-pane" '+(showSource?'':'hidden')+'><div class="pane-label">ORIGINAL <span>READ ONLY</span></div><textarea id="original-editor" readonly aria-label="Original source text">'+h(d.originalText)+'</textarea></section><section class="editor-pane draft-pane"><div class="pane-label">DRAFT <span>PMID LOCKED</span></div><label class="sr-only" for="document-editor">Full manuscript draft</label><textarea id="document-editor" spellcheck="true" lang="en" placeholder="Type or paste your manuscript here…">'+h(screen(d))+'</textarea></section></section>')+'<div id="editor-alert" class="editor-alert" role="status"></div>';
     restoreEditorView();updateCursor();
   }
   function diffHtml(d){return C.diffTokens(d.originalText,C.exportText(d)).map(t=>'<span class="'+(t.type==='added'?'diff-added':t.type==='removed'?'diff-removed':'')+'">'+h(t.text)+'</span>').join('');}
@@ -110,7 +123,7 @@
     const changes=C.scientificChanges(d.originalText,C.exportText(d));
     modal('Local checks','<p>'+currentIssues.length+' spacing / grammar suggestions. Review before applying.</p>'+currentIssues.slice(0,50).map((x,i)=>'<div class="review-card"><h3>'+h(x.title)+'</h3><p>'+h(x.detail)+'</p><div class="suggestion-before">'+h(x.before||'(missing space)')+'</div><div class="suggestion-after">'+h(x.replacement||'(remove space)')+'</div><div class="row"><button class="button" data-action="apply-issue" data-index="'+i+'">Apply</button><button class="button" data-action="dismiss-issue" data-index="'+i+'">Dismiss</button></div></div>').join('')+(currentIssues.length?'':'<p>No local rule matches.</p>')+'<details class="scientific-details"><summary>Scientific token changes ('+changes.length+')</summary>'+changes.map(x=>'<div class="review-card"><h3>'+h(x.label)+'</h3><p>Removed / changed</p>'+x.removed.map(v=>'<span class="facts-token removed">'+h(v)+'</span>').join('')+'<p>Added / changed</p>'+x.added.map(v=>'<span class="facts-token added">'+h(v)+'</span>').join('')+'</div>').join('')+'</details><p class="microcopy">Local rules and browser spellcheck only. These checks do not validate scientific claims.</p>',btn('Done','close-modal'),true);
   }
-  function updateStatus(){const d=doc();if(!d)return;if($('document-stats')&&document.activeElement?.id!=='word-target')$('document-stats').innerHTML=stats();renderFiles();updateCursor();}
+  function updateStatus(){const d=doc();if(!d)return;const cardCount=document.querySelector('.cycle-card.is-active .cycle-card-words');if(cardCount)cardCount.textContent=C.wordCount(C.exportText(d))+'w';if($('document-stats')&&document.activeElement?.id!=='word-target')$('document-stats').innerHTML=stats();renderFiles();updateCursor();}
   function updateCursor(){
     const d=doc(),editor=$('document-editor');if(!d||!editor)return;
     const start=editor.selectionStart||0,end=editor.selectionEnd||0,before=editor.value.slice(0,start),line=before.split('\n').length,column=start-before.lastIndexOf('\n');
@@ -207,14 +220,16 @@
     if(journalJob?.id!==id)return;
     try{const response=await fetch('/api/journal/survey/'+encodeURIComponent(id),{cache:'no-store'});if(!response.ok)throw new Error('Journal service is unavailable. Try the survey again.');const value=await response.json();if(journalJob?.id!==id)return;if(value.status==='running'){journalJob.message=value.message;updateJournalProgress();setTimeout(()=>pollJournal(id),1500);return;}journalJob=null;if(value.status!=='complete')throw new Error(value.message||'Journal survey failed.');saveProfile(value.profile);if($('journal-report')){journalDialog();updateJournalProgress('Survey ready in memory. Save a workspace backup to keep it.');}else toast('Journal survey ready. Open Journal to review the instructions.');}catch(e){journalJob=null;updateJournalProgress(e.message);toast(e.message,true);}
   }
-  function help(){modal('Help','<p>Write directly in the full document. Switch files on the left, or turn on Cycle mode for overlapping document cards. Left/Right flips through files with wraparound. Click the text to edit; Esc returns to browsing, and Alt+Left/Right flips from the editor. Each file keeps its reading position. Use Source to view the original alongside your draft. Set a per-file word goal in the writing toolbar; clear it to remove the goal.</p><p>Refs imports NBIB files or a folder and inserts exact PMID tokens. Use Appearance on the left for fonts, word/line spacing, and text color. Protected brackets cannot be changed by normal typing, pasting, or Find / replace.</p><p>Journal surveys official author instructions by journal name in the local editor (npm start), using your Codex login and live web research. Surveys and checklists stay in memory until exported. Offline copies can review imported surveys. Rules are source-linked, separated by article type, and must be reviewed.</p><p>Tools contains local checks, notes, changes, citation auditing, checkpoints, TXT / ZIP / NBIB exports, and portable workspace backups. Browser autosave is off. Save a workspace backup before closing or reloading. Original disk files are never overwritten. Manuscript analysis remains removed.</p><p><kbd>Ctrl / ⌘ S</kbd> Save TXT · <kbd>Ctrl / ⌘ O</kbd> Open · <kbd>Ctrl / ⌘ Shift F</kbd> Find / replace</p>',btn('Done','close-modal'));}
+  function help(){modal('Help','<p>Write directly in the full document. Switch files on the left, or turn on Cycle mode to see every loaded TXT as a small card with visible text and a slight edge overlap. Left/Right selects cards with wraparound. Enter or click a card’s text to edit it, and Expand opens the full-size editor. Esc returns to browsing; Alt+Left/Right also selects cards while editing. Each file keeps its reading position. Use Source to view the original alongside your draft. Set a per-file word goal in the writing toolbar; clear it to remove the goal.</p><p>Refs imports NBIB files or a folder and inserts exact PMID tokens. Use Appearance on the left for fonts, word/line spacing, and text color. Protected brackets cannot be changed by normal typing, pasting, or Find / replace.</p><p>Journal surveys official author instructions by journal name in the local editor (npm start), using your Codex login and live web research. Surveys and checklists stay in memory until exported. Offline copies can review imported surveys. Rules are source-linked, separated by article type, and must be reviewed.</p><p>Tools contains local checks, notes, changes, citation auditing, checkpoints, TXT / ZIP / NBIB exports, and portable workspace backups. Browser autosave is off. Save a workspace backup before closing or reloading. Original disk files are never overwritten. Manuscript analysis remains removed.</p><p><kbd>Ctrl / ⌘ S</kbd> Save TXT · <kbd>Ctrl / ⌘ O</kbd> Open · <kbd>Ctrl / ⌘ Shift F</kbd> Find / replace</p>',btn('Done','close-modal'));}
 
   document.addEventListener('click',async event=>{const el=event.target.closest('[data-action]');if(!el||el.disabled)return;event.preventDefault();const action=el.dataset.action,d=doc();try{switch(action){
     case 'home':render();break;
     case 'open':$('txt-input').click();break;
-    case 'toggle-cycle':captureEditorView();state.cycleMode=!state.cycleMode;render();markChanged();if(state.cycleMode){$('cycle-stage').focus({preventScroll:true});toast('Cycle mode: Left / Right flips files. Click text to edit; Esc returns to browsing.');}else $('cycle-toggle').focus({preventScroll:true});break;
+    case 'toggle-cycle':captureEditorView();state.cycleMode=!state.cycleMode;render();markChanged();if(state.cycleMode){$('cycle-stage').focus({preventScroll:true});toast('Cards: Left / Right selects a file. Enter or click its text to edit. Expand opens the full-size editor.');}else $('cycle-toggle').focus({preventScroll:true});break;
     case 'cycle-previous':flipDocument(-1);break;
     case 'cycle-next':flipDocument(1);break;
+    case 'edit-cycle-card':editCycleCard(el.dataset.id);break;
+    case 'expand-cycle-card':editCycleCard(el.dataset.id,true);break;
     case 'new':newFile();break;
     case 'create-file':{const created=C.parseDocument($('new-text').value,$('new-name').value.trim()||'Untitled.txt');created.lastExportText=null;addDocument(created);markChanged();closeModal();updateMemoryStatus();render();$('document-editor').focus();break;}
     case 'close-modal':closeModal();break;
@@ -240,7 +255,7 @@
     case 'redo':undo(true);break;
     case 'font-up':state.fontSize=Math.min(24,state.fontSize+1);document.documentElement.style.setProperty('--reading-size',state.fontSize+'px');markChanged();break;
     case 'font-down':state.fontSize=Math.max(12,state.fontSize-1);document.documentElement.style.setProperty('--reading-size',state.fontSize+'px');markChanged();break;
-    case 'toggle-source':captureEditorView();state.sourceVisible=!state.sourceVisible;render();markChanged();break;
+    case 'toggle-source':if(state.cycleMode){modal('Original — '+d.name,'<label class="form-field">Original source text<textarea class="cycle-source-preview" readonly>'+h(d.originalText)+'</textarea></label>',btn('Done','close-modal'),true);break;}captureEditorView();state.sourceVisible=!state.sourceVisible;render();markChanged();break;
     case 'notes':notesDialog();break;
     case 'changes':changesDialog();break;
     case 'checks':checksDialog();break;
@@ -301,11 +316,14 @@
     if(!state.cycleMode||$('modal').open||event.isComposing||event.ctrlKey||event.metaKey||event.shiftKey)return;
     const target=event.target,editor=target?.id==='document-editor'||target?.id==='original-editor';
     if(event.key==='Escape'&&editor&&!event.altKey){event.preventDefault();captureEditorView();$('cycle-stage')?.focus({preventScroll:true});return;}
+    if(event.key==='Enter'&&target?.id==='cycle-stage'&&!event.altKey){event.preventDefault();editCycleCard(state.activeId);return;}
     if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
     const field=target?.closest?.('input,textarea,select,[contenteditable],[role="textbox"],[role="slider"]');
     if(field&&!(editor&&event.altKey))return;
     event.preventDefault();flipDocument(event.key==='ArrowLeft'?-1:1);
   });
+  document.addEventListener('scroll',event=>{const el=event.target;if(el?.classList?.contains('cycle-card-preview-button'))positions.set(el.dataset.id,{...positions.get(el.dataset.id),scrollTop:el.scrollTop});},true);
+  new ResizeObserver(()=>{const stage=$('cycle-stage');if(!state.cycleMode||!stage||Number(stage.dataset.columns)===cardColumns())return;const editing=document.activeElement?.id==='document-editor';captureEditorView();render();if(editing){$('document-editor').focus({preventScroll:true});restoreEditorView();}}).observe($('workspace-main'));
   window.addEventListener('beforeunload',event=>{if(sessionRevision!==backupRevision){event.preventDefault();event.returnValue='';}});
   let saved=null;try{saved=localStorage.getItem(KEY);legacyBrowserCopy=saved;if(saved){const loaded=C.validateWorkspace(JSON.parse(saved));state={...state,...loaded};state.docs.forEach(C.enableContinuous);state.activeId=state.docs.some(x=>x.id===state.activeId)?state.activeId:state.docs[0]?.id;normalizePreferences(loaded);}}catch(e){unreadable=saved;toast('A previous browser copy could not be opened. Use Tools → Browser storage to download its recovery copy.',true);}
   render();updateMemoryStatus();
